@@ -1,4 +1,4 @@
-After you learn it [https://github.com/SignalGo/SignalGo-full-net/wiki/ServiceContract-(Attribute)](ServiceContractAttribute) you can create your simple Service with this attribute.
+After you learn it [ServiceContractAttribute](https://github.com/SignalGo/SignalGo-full-net/wiki/ServiceContract-(Attribute)) you can create your simple Service with this attribute.
 
 for example we have an interface that is our sevice level methods.
 
