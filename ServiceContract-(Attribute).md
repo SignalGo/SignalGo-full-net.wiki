@@ -38,3 +38,21 @@ Logout,HelloWorld
 
 Why "Login" method is not inside our service-level?
 because our ServiceContract attribute is top of "ITestServerModel" interface and "Login" method is outside of service contract-level, is in him parent not her child or himself.
+
+## InstanceType Parameter
+
+InstanceType parameter help you to change plane of service class instance, server will create your services class in runtime when client connection is established.
+You can change the plane woith two types:
+* SingleInstance
+Just one instance will be create in runtime when clients are connected,if you have 20 connection in your server you will have 1 instance of your service class in memory
+* MultipeInstance
+Create instance of service class per client connection,if you have 20 connection in your server you will have 20 instance of your service class in memory (this is default value of attribute if you don't set this value)
+
+## Example:
+```csharp
+    [SignalGo.Shared.DataTypes.ServiceContract("TestServerModel", SignalGo.Shared.DataTypes.InstanceType.SingleInstance)]
+    public interface ITestServerModel : ITestServerModelBase
+    {
+        Tuple<string> HelloWorld(string yourName);
+    }
+```
