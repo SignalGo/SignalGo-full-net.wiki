@@ -42,10 +42,10 @@ because our ServiceContract attribute is top of "ITestServerModel" interface and
 ## InstanceType Parameter
 
 InstanceType parameter help you to change plan of service class instance, server will create your services class in runtime when client connection is established.
-You can change the plan woith two types:
-* SingleInstance
+You can change the plan with two types:
+* **SingleInstance:**
 Just one instance will be create in runtime when clients are connected,if you have 20 connection in your server you will have 1 instance of your service class in memory
-* MultipeInstance
+* **MultipeInstance:**
 Create instance of service class per client connection,if you have 20 connection in your server you will have 20 instance of your service class in memory (this is default value of attribute if you don't set this value)
 
 ## Example:
