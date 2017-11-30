@@ -29,7 +29,7 @@ static void Main(string[] args)
         {
             // create instance of your server listener
             SignalGo.Server.ServiceManager.ServerProvider server = new SignalGo.Server.ServiceManager.ServerProvider();
-            //register your service class that have impelimented methods (not interfaces)
+            //register your service class that have implemented methods (not interfaces)
             server.InitializeService<TestServerModel>();
             //start your server provider (your server address is important for client to connect)
             server.Start("http://localhost:1132/SignalGoTestService");
