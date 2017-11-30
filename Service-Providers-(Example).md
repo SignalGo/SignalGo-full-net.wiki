@@ -15,13 +15,26 @@ for example we have an interface that is our sevice level methods.
         {
             return new Tuple<string>("hello: " + yourName);
         }
-
-        public Tuple<bool> Logout(string yourName)
-        {
-            if (yourName == "hello")
-                return new Tuple<bool>(false);
-            return new Tuple<bool>(false);
-        }
     }
+```
+
+# How to start  my service?
+
+After create your service classes you must start your service listener in your Main method console project or your windows service project or ...
+
+for example:
+
+```csharp
+static void Main(string[] args)
+        {
+            // create instance of your server listener
+            SignalGo.Server.ServiceManager.ServerProvider server = new SignalGo.Server.ServiceManager.ServerProvider();
+            //register your service class that have impelimented methods (not interfaces)
+            server.RegisterStreamService(typeof(TestServerStreamModel));
+            //start your server provider
+            server.Start("http://localhost:1132/SignalGoTestService");
+            //this code hold windows close and don't let him to close after read one line this will be close.
+            Console.ReadLine();
+        }
 ```
 document continue comming soon....
