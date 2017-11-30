@@ -11,7 +11,7 @@ For Example:
     }
 ```
 
-In this interface we have a ServiceContractAttribute top of our class and her name is "TestServerModel" and have one method.
+In this interface we have a ServiceContractAttribute top of our class and his name is "TestServerModel" and have one method.
 
 If we have this:
 ```csharp
@@ -37,7 +37,7 @@ We have 2 methods for our service:
 Logout,HelloWorld
 
 Why "Login" method is not inside our service-level?
-because our ServiceContract attribute is top of "ITestServerModel" interface and "Login" method is outside of service contract-level, is in him parent not her child or himself.
+because our ServiceContract attribute is top of "ITestServerModel" interface and "Login" method is outside of service contract-level, is in its parent not its child or itself.
 
 ## InstanceType Parameter
 
