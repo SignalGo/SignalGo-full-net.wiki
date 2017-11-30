@@ -18,7 +18,7 @@ So I think this is better for you if your service interface project be separated
 
 SignalGo have another way to register your service interface like:
 
-```csharpvar
+```csharp
 var testServerModel = provider.RegisterClientServiceDynamic<ITestServerModel>();
 //or
 var testServerModel = provider.RegisterClientServiceDynamic("TestServerModel");
