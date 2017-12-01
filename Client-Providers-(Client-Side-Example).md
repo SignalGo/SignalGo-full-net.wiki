@@ -23,3 +23,5 @@ var testServerModel = provider.RegisterClientServiceDynamic<ITestServerModel>();
 //or
 var testServerModel = provider.RegisterClientServiceDynamic("TestServerModel");
 ```
+
+# [C# sample source project](https://github.com/SignalGo/csharp-sample)
