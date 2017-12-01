@@ -37,4 +37,5 @@ static void Main(string[] args)
             Console.ReadLine();
         }
 ```
-document continue comming soon....
+
+# [C# sample source project](https://github.com/SignalGo/csharp-sample)
