@@ -69,3 +69,5 @@ For example in your server side:
 ```
 
 there is to more methods to manage clients callbacks.read [OperationContext](https://github.com/SignalGo/SignalGo-full-net/wiki/OperationContext-and-Broadcasting-and-clients-managements-in-server-side)
+
+# [C# sample source project](https://github.com/SignalGo/csharp-sample)
