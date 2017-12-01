@@ -1,0 +1,71 @@
+SignalGo have easy way with best architecture for broadcast messages from client to another clients or server to another clients but for both ways you need server to manage broadcasting system. Clients don't have access to another clients this is security level reason of signalGo so server must manage broadcasting system for clients.
+
+If you read [Server Provider Examples](https://github.com/SignalGo/SignalGo-full-net/wiki/Service-Providers-%28Server-Side-Example%29) you can easy create broadcasting class and service, because this is reverse service level creation. for example in your server services your first created interface and next you created class in server side that implemented service interface and client just need that interface to call methods.
+
+In broadcast service you create interface service and create class in client side that implemented service interface and server just need that interface to call client methods.
+
+C# examples (shared interface service):
+
+```csharp
+    [ServiceContract("SignalGoTestClientService")]
+    public interface ISignalGoClientMethods
+    {
+        void HelloSignalGo(string hello);
+        Tuple<string> GetMeSignalGo(string value);
+    }
+```
+In server side you just need register this interface in start connection ([full server connection sample](https://github.com/SignalGo/SignalGo-full-net/wiki/Service-Providers-(Server-Side-Example))):
+
+```csharp
+static void Main(string[] args)
+        {
+            // create instance of your server listener
+            SignalGo.Server.ServiceManager.ServerProvider server = new SignalGo.Server.ServiceManager.ServerProvider();
+            //register your service class that have implemented methods (not interfaces)
+            server.InitializeService<TestServerModel>();
+            //register your client callback methods to server fo broadcasting system
+            server.RegisterClientCallbackInterfaceService<ISignalGoClientMethods>();
+            //start your server provider (your server address is important for client to connect)
+            server.Start("http://localhost:1132/SignalGoTestService");
+            //this code hold windows close and don't let him to close after read one line this will be close.
+            Console.ReadLine();
+        }
+```
+
+In client side you need impelement that service interface and methods for example:
+```csharp
+    public class ClientCallback : ISignalGoClientMethods
+    {
+        public Tuple<string> GetMeSignalGo(string value)
+        {
+            Console.WriteLine("called GetMeSignalGo: " + value);
+            return new Tuple<string>("GetMeSignalGo :" + value);
+        }
+
+        public void HelloSignalGo(string hello)
+        {
+            Console.WriteLine("called HelloSignalGo: " + hello);
+        }
+    }
+```
+
+Now the question is How to call clients methods in server?
+For this work you need use the OperationContext class to access client and its callbacks.
+For example in your server side:
+```csharp
+            //get all clients and call interface methods
+            foreach (var call in SignalGo.Server.Models.OperationContext.Current.GetAllClientCallbackList<ISignalGoClientMethods>())
+            {
+                //call GetMeSignalGo method
+                var result = call.GetMeSignalGo("test");
+
+                Console.WriteLine("GetMeSignalGo result: " + result.Item1);
+
+                //call HelloSignalGo method
+                call.HelloSignalGo("hello signalGo");
+
+                Console.WriteLine("hello signalGo call Success");
+            }
+```
+
+there is to more methods to manage clients callbacks.
