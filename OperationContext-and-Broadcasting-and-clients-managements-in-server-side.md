@@ -49,7 +49,7 @@ Use this code to set and get setting:
 //for example set it into your client login method
 OperationContext<TestSetting>.CurrentSetting = new TestSetting() { Name = yourName };
 //and get client setting from another method you know who called your methods another exampleT user name or user id in database
-var name= OperationContext<TestSetting>.CurrentSetting.Name;
+var name= OperationContext<TestSetting>.Name;
 ```
 
 Like:
