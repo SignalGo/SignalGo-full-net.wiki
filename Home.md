@@ -10,6 +10,9 @@ Welcome to the SignalGo-full-net wiki!
     * [[OperationContext And Broadcasting|OperationContext-and-Broadcasting-and-clients-managements-in-server-side]]
     * [[Client Connected and Disconnected events|Client-Connected-and-Disconnected-events]]
     * [[AsyncActions|AsyncActions]]
-    
+
+* **Data Exchanger Customization:
+    * [[Send and recieve complex objects|Send-and-recieve-complex-objects]]
+
 * **Attributes**
     * [[ServiceContract|ServiceContract-(Attribute)]]
