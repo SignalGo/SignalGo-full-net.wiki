@@ -68,6 +68,13 @@ For example in your server side:
             }
 ```
 
+Note: if SignalGo.Server.Models.OperationContext.Current value were null that mean is you call this outside server methods when clients are called, if you want access to client inside of new thread or outside of service methods when client called you can create instance manualy like:
+
+```csharp
+SignalGo.Server.Models.OperationContext context = new SignalGo.Server.Models.OperationContext();
+//server is your ServerProvider instance
+context.ServerBase = server;
+```
 there is to more methods to manage clients callbacks.read [OperationContext](https://github.com/SignalGo/SignalGo-full-net/wiki/OperationContext-and-Broadcasting-and-clients-managements-in-server-side)
 
 # [C# sample source project](https://github.com/SignalGo/csharp-sample)
