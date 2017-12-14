@@ -11,7 +11,7 @@ Welcome to the SignalGo-full-net wiki!
     * [[Client Connected and Disconnected events|Client-Connected-and-Disconnected-events]]
     * [[AsyncActions|AsyncActions]]
 
-* **Data Exchanger Customization:
+* **Data Exchanger Customization**
     * [[Send and recieve complex objects|Send-and-recieve-complex-objects]]
 
 * **Attributes**
