@@ -144,7 +144,9 @@ Run your server method (in this example example into a button event) that sends 
             pictureBox1.Image = listPersons[0].Picture;
         }
 ```
+In the pictureBox1 you will see the bitmap correctly deserialized.
+
 
 # Conclusions:
-In SignalGo is extremely easy to handle serialization / deserialization of custom or unsupported types.
-You don't need to touch your Class (or data model), just tell SignalGo how to handle them (via SerializeHelper class)and SignalGo will do the job for you!
+In SignalGo is extremely easy to handle serialization/deserialization of custom or unsupported types.
+You don't need to touch your Class (or data model), just tell SignalGo how to handle them (via SerializeHelper class) and SignalGo will do the job for you!
