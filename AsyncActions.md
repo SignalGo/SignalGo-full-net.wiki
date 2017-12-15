@@ -6,7 +6,7 @@ AsyncActions is a SignalGo class that helps you to run a method in another threa
                     //your code
                 }, (ex) =>
                 {
-                    //when your code have exception
+                    //when your code has exception
                 });
 ```
 Please note that since code will run in another thread be carefull when refreshing UI controls present in this Action!! You must use BeginInvoke/EndInvoke patterns for UI controls!
