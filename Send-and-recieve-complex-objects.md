@@ -17,8 +17,8 @@ Let's make a practical example: you have a class like this (coming from Entity F
         public System.Drawing.Bitmap Picture { get; set; }
     }
 ```
-Now consider you have a List<Person> with 10 items in it and need to broadcast this list to client.
-The Bitmap type (Picture property) isn't handled by json.net ... how to solve?
+Now consider you have a List<Person> with 10 items and need to broadcast this list to client.
+The Bitmap type (Picture property) isn't handled by json.net ...how to solve?
 Simple! Tell Signalgo how to handle Bitmap type with SerializeHelper class!
 
 Follow these easy steps:
