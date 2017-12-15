@@ -6,7 +6,9 @@ You can send and receive any data from clients to server and from server to clie
 
 # What is the difference between SignalGo and Http Requests?
 
-Http uses TCP on based but it just can help you for one request and response per one connection to server and signalgo response you one and more requests per one or multiple connections and you don't need to disconnect from server and again send headers and body to get response from server, that is realy obsolete protocol over internet.
+Http uses TCP but when client connects to server, it just sends header and get response. Then closes connection. It cannot again send headers once got response and get response again. Http is not a duplex data transfer mechanism. It's a very obsolete protocol for data exchange.
+
+SignalGo is different: you can always send and receive data without disconnecting from server.
 
 # What is Programming Language support for SignalGo?
 
