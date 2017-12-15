@@ -10,12 +10,12 @@ Http uses TCP but when client connects to server, it just sends header and get r
 
 SignalGo is different: you can always send and receive data without disconnecting from server.
 
-# What programming language are supported by SignalGo?
+# What programming languages are supported by SignalGo?
 
-This project is started in .net framework, it has written complete with C# programming language, and another language support for signalGo is [Java](https://github.com/SignalGo/client-java) and [JavaScript](https://github.com/SignalGo/client-js),
-We Made with C# version of client and server and in java and javaScript just Client-side developed for now.
+This project was started in .NET framework, it's written completely in C# programming language, but for signalGo are supported both [Java](https://github.com/SignalGo/client-java) and [JavaScript](https://github.com/SignalGo/client-js),
+Server and client are available in C#. For  Java and JavaScript only Client is available for now.
 
-#What is .net version support for SignalGo?
+#What are .NET supported version??
 * .net35, .net4, .net45+
 * .net standard 1.6+
 * .net core app 1.1+
