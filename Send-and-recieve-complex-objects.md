@@ -1,8 +1,12 @@
-SignalGo is using json for default serialize and desrialize data structure, json.net cannot serialize and deserialize all of objects like System.Drawing.Bitmap or etc.
+SignalGo is internally using json for default serialize and deserialize tasks on variuos data structure. But json.net can't serialize and deserialize all types. For example, System.Drawing.Bitmap or Image are unsupported.
 
-SignalGo have 2 Actions for client and server you can use and you learn SignalGo to "How serialize and deserialize my objects".
+SignalGo has a built in **SerializeHelper** static class with 2 Actions: 
+* **SignalGo.Shared.Helpers.SerializeHelper.HandleSerializingObject**
+* **SignalGo.Shared.Helpers.SerializeHelper.HandleDeSerializingObject**
 
-for example if you have a model like this:
+With this class, and actions, you can easily set up the SignalGo serialization/deserialization plan for the unsupported types (you are telling Signalgo: "when you find this object with this type you must work this way".
+
+Let's make a practical example: you have a class like this (coming from Entity Framework data model for example):
 ```csharp
     public class Person
     {
@@ -13,10 +17,26 @@ for example if you have a model like this:
         public System.Drawing.Bitmap Picture { get; set; }
     }
 ```
+Now consider you have a List<Person> with 10 items in it and need to broadcast this list to client.
+The Bitmap type (Picture property) isn't handled by json.net ... how to solve?
+Simple! Tell Signalgo how to handle Bitmap type with SerializeHelper class!
 
-you dont need toch your model or change your types inside of your model.
-you need just fill two actions in signalGo:
+Follow these easy steps:
+
+# Step 1 
+Into the Shared Project (the one hosting Interfaces for Server Methods and Client Methods: in this example we named it **SignalGoSharedProject**) you can create a static class  
+ **CustomSignalgoSerializers** with a method **InitializeSignalGoSerializers** (you can name class and method as you want): 
+
+**EXAMPLE 1: we want type BITMAP handled as byte[]**
+
 ```csharp
+ public static class CustomSignalgoSerializers 
+    {
+        public static void InitializeSignalGoSerializers()
+        {
+            try
+            // This action tells SignalGo how to handle serialization of type BITMAP
+            {
                 SerializeHelper.HandleSerializingObject<Bitmap, byte[]>((obj) =>
                 {
                     using (var stream = new MemoryStream())
@@ -26,6 +46,7 @@ you need just fill two actions in signalGo:
                     }
                 });
 
+            // This action tells SignalGo how to handle deserialization of type BITMAP
                 SerializeHelper.HandleDeserializingObject<byte[], Bitmap>((obj) =>
                 {
                     using (var stream = new MemoryStream(obj))
@@ -33,39 +54,97 @@ you need just fill two actions in signalGo:
                         return new Bitmap(stream);
                     }
                 });
+
+                //Others custom serializers/deserializers HERE for other types
+                // SerializeHelper.HandleSerializingObject<Image, byte[]>((obj) => *your code to handle conversion*
+                // SerializeHelper.HandleDeSerializingObject<byte[], Image>((obj) => *your code to handle conversion*
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+    }
 ```
-
-### SignalGo.Shared.Helpers.SerializeHelper.HandleSerializingObject :
-
-this action get two generic template from you to handle your object serialize and desrialization.First generic is your model to serialize and second generic is your result for return to provider,for example you can convert Bitmap to byte array or base64 string or etc.
-
-for example for base64 string:
+**EXAMPLE 2: we want type BITMAP handled as base64 string**
 
 ```csharp
+ public static class CustomSignalgoSerializers 
+    {
+        public static void InitializeSignalGoSerializers()
+        {
+            try
+            // This action tells SignalGo how to handle serialization of type BITMAP
+            {
                 SerializeHelper.HandleSerializingObject<Bitmap, string>((obj) =>
                 {
-                    using (var stream = new MemoryStream())
-                    {
-                        obj.Save(stream, System.Drawing.Imaging.ImageFormat.Bmp);
+                    obj.Save(stream, System.Drawing.Imaging.ImageFormat.Bmp);
                         var bytes = stream.ToArray();
                         string base64String = Convert.ToBase64String(bytes, 0, bytes.Length);
                         return base64String;
                     }
                 });
-```
 
-### SignalGo.Shared.Helpers.SerializeHelper.HandleDeserializingObject :
-this action is reverse of HandleSerializingObject.First generic is your model to deserialize and second generic is your result for your method result,for example you can convert byte array or base64 string to Bitmap or etc.
-
-for example for base64 string:
-
-```csharp
+            // This action tells SignalGo how to handle deserialization of type BITMAP
                 SerializeHelper.HandleDeserializingObject<string, Bitmap>((obj) =>
                 {
-                    var bytes = Convert.FromBase64String(obj);
+                  var bytes = Convert.FromBase64String(obj);
                     using (var stream = new MemoryStream(bytes))
                     {
                         return new Bitmap(stream);
                     }
                 });
+
+                //Others custom serializers/deserializers HERE for other types
+                // SerializeHelper.HandleSerializingObject<Image, byte[]>((obj) => *your code to handle conversion*
+                // SerializeHelper.HandleDeSerializingObject<byte[], Image>((obj) => *your code to handle conversion*
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+    }
+
+
+
+
 ```
+# Step 2
+In Program.cs (or elsewhere) of **both** your Server and Client app add this code:
+```csharp
+ static void Main()
+            {
+            SignalGoSharedProject.CustomSerializers.InitializeSignalGoSerializers();
+
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            Application.Run(new F_client());
+            }
+```
+In this case we're considering a WinForm App (for windows service or console it's the same: the important is that this code must be executed before starting the server and before client connects to it)
+# Step 3
+Run your server method (in this example example into a button event) that sends to client the 10 item List<Person> once connected:
+
+```csharp
+    private void button2_Click(object sender, EventArgs e)
+        {
+            //Declare a connector for client
+            var connector = new ClientProvider();
+            string serverAdress = "http://192.168.1.10:8080/SignalGoTest";
+            //Connect to server
+            connector.Connect(serverAdress);
+            //Register callbacks
+            var callbacks = connector.RegisterServerCallback<ClientMethods>();
+            // Register Server methods
+            var ServerService = connector.RegisterClientServiceInterface<IServerMethods>();
+            // Get from Server List<Person> having the Péroperty Picture of type BITMAP 
+            var listPersons = ServerService.SendList(true);
+            // bind Picture of item 0 to a PictureBox and you will show the Bitmap!
+            pictureBox1.Image = listPersons[0].Picture;
+        }
+```
+
+# Conclusions:
+In SignalGo is extremely easy to handle serialization / deserialization of custom or unsupported types.
+You don't need to touch your Class (or data model), just tell SignalGo how to handle them (via SerializeHelper class)and SignalGo will do the job for you!
