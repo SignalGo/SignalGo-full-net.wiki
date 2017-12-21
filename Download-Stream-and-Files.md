@@ -75,7 +75,7 @@ using(var streamInfo = profileStorageManagerService.DownloadProfileImage(1234, "
      if (streamInfo.Status == System.Net.HttpStatusCode.OK)
      {
           var bytes = new byte[1024];
-          var readCount = streamInfo.Stream(bytes, 0, bytes.Length);
+          var readCount = streamInfo.Stream.Read(bytes, 0, bytes.Length);
           //another plan
      }
 }
