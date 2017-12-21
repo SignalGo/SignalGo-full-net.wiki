@@ -68,4 +68,40 @@ provider.RegisterStreamService<ProfileStorageManager>();
 
 ## Step 3 : call and upload in Client Side
 
- 
+```csharp
+            CurrentProvider = new ClientProvider();
+            //connect to your server
+            CurrentProvider.Connect("your server address to connect");
+
+            var profileStorageManagerService = CurrentProvider.RegisterStreamServiceInterfaceWrapper<IProfileStorageManager>();
+
+                    using (var stream = new File.Open("your file address on disk",FileMode.Open, FileAccess.Write, FileShare.None))
+                    {
+                        //automatic upload sample
+                        var uploadResult = profileStorageManagerService.UploadProfileImage("profileimage.png", new SignalGo.Shared.Models.StreamInfo<string>() { Length = stream.Length, Stream = stream });
+                        
+                        //manual upload sample
+                        var streamInfo = new SignalGo.Shared.Models.StreamInfo<string>() { Data = "profileimage.png", Length = stream.Length, Stream = stream};
+                        //when your connection is ready this action call and you can write your stream
+                        streamInfo.WriteManually = (writeStream) =>
+                        {
+                            long length = stream.Length;
+                            long position = 0;
+                            int blockOfRead = 1024;
+                            while (length != position)
+                            {
+                                if (position + blockOfRead > length)
+                                    blockOfRead = (int)(length - position);
+                                var bytes = new byte[blockOfRead];
+                                var readCount = stream.Read(bytes, 0, bytes.Length);
+                                position += readCount;
+                                writeStream.Write(bytes, 0, readCount);
+                                //if you are using SetPositionFlush in server side use this line else ignore
+                                var serverPosition = streamInfo.GetPositionFlush();
+                            }
+                        };
+                        var uploadResult = profileStorageManagerService.UploadProfileImage("profileimage.png", streamInfo);
+                        //your custom result
+                        isUpload = uploadResult.IsSuccess;
+                    }
+```
