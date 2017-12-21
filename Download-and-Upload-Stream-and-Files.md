@@ -5,9 +5,9 @@ SignalGo is using json to serialize and deserialize data and that is not support
 
 SignalGo streaming is instade of your client connection that make new tcp connection and not use json to send byte array and file that will send and receive direct bytes.
 
-# Step 1 : make your download method in **Server Side**
+## Step 1 : make your download method in **Server Side**
 
-## How to use download stream from client?
+### How to use download stream from client?
 
 1.make your service interface wrapper:
 ```csharp
@@ -50,9 +50,9 @@ SignalGo streaming is instade of your client connection that make new tcp connec
 
 5.SignalGo automatic dispose your stream after sent to client or client disconnected.
 
-# Step 2 : make your upload method in **Server Side**
+## Step 2 : make your upload method in **Server Side**
 
-## How to use upload stream from client?
+### How to use upload stream from client?
 
 
 1.make your service interface wrapper:
@@ -69,6 +69,7 @@ SignalGo streaming is instade of your client connection that make new tcp connec
 
 4.implement your interface in server side and make your method and plan:
 
+```csharp
 public class ProfileStorageManager : IProfileStorageManager
     {
         public MessageContract UploadProfileImage(string fileName, StreamInfo<string> streamInfo)
@@ -98,3 +99,13 @@ public class ProfileStorageManager : IProfileStorageManager
             return MessageContract.Success();
         }
     }
+```
+
+## Step 3 : register your stream service class in **Server Side**
+
+```csharp
+ServerProvider provider = new ServerProvider();
+//another provider plan
+provider.RegisterStreamService<ProfileStorageManager>();
+//start your provider code
+```
