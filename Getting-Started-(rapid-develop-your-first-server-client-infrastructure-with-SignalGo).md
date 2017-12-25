@@ -89,6 +89,8 @@ This interface defines method prototypes that will be executed server side. In t
 - one method **SendList()** that returns the List<Person> to client.
 
 ```csharp
+using SignalGo.Shared.DataTypes;
+using System.Collections.Generic;
   namespace SharedSignalGo
 {
     [ServiceContract("ServerService", InstanceType.SingleInstance)]
@@ -106,6 +108,8 @@ It can inherits from IServerMethodsServerSide so we have only to write async pro
 So, the function **SendList()** becomes **Task<List<Person>> SendListAsync()** in this new interface. Here's the code:
 
 ```csharp
+using SignalGo.Shared.DataTypes;
+using System.Collections.Generic;
 namespace SharedSignalGo
 {
     [ServiceContract("ServerService", InstanceType.SingleInstance)]
@@ -123,8 +127,8 @@ This interface defines method prototypes that will be executed on client by a se
 the method to kill clients is internally defined in SignalGo, no need to write it.
 
 ```csharp
+using SignalGo.Shared.DataTypes;
 namespace SharedSignalGo
-namespace SignalGoSharedP
 {
     [ServiceContract("ClientService")]
     public interface IClientMethods
@@ -136,7 +140,12 @@ namespace SignalGoSharedP
 # STEP 8: write classes into the **ServerSignalGo** project
 Write the class ServerMethods, inheriting from IServerMethodsServerSide.
 ```csharp
- namespace Server
+using SharedSignalGo;
+using System.Collections.Generic;
+using System.Drawing;
+using System;
+using SignalGo.Server.Models;
+namespace ServerSignalGo
 {
     public class ServerMethods : IServerMethodsServerSide
     {
@@ -194,7 +203,18 @@ Write the class ServerMethods, inheriting from IServerMethodsServerSide.
     }
 }
 ``` 
-
-
-
-
+# STEP 9: write classes into the **ClientSignalGo** project
+Write the class ClientMethods, inheriting from IClientMethods.
+```csharp
+using SharedSignalGo;
+namespace ClientSignalGo
+    {
+    public class ClientMethods : IClientMethods
+        {
+        public string GetMachineName(int param)
+            {
+            return System.Environment.MachineName;
+            }  
+        }
+    }
+``` 
