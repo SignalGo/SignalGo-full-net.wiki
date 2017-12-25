@@ -5,17 +5,19 @@ Both client and server have an UI (windows forms) user can interact with (usuall
 # STEP 1: what we want to build
 We will create a server-client infrastructure who can perform these simple basic tasks for example:
 1. User can manually start server on Server UI clicking a button "Start server"
-2. Server will wait for incoming connections
-3. User can connect to server by clicking a button "Connect" on client UI
-4. Client calls a method on Server receiving results.
-5. Server calls a method on a specific client receiving results
-6. User kills from Server one (or more clients) by clicking "Kill client" button
+2. User can connect to server by clicking a button "Connect" on client UI
+3. Client calls a method on Server receiving results.
+4. Server calls a method on a specific client receiving results
+5. User kills from Server one (or more clients) by clicking "Kill client" button
 
 # STEP 1: create the solution
 In Visual Studio create a new Solution with **2 Windows Forms projects** (one for client and one for server) and **1 Shared project** (needed for a bunch of necessary interfaces)
 
 Solution **ServerClientSignalGo**:
 1. ServerSignalGo (Windows Form) 
+
+
 2. ClientSignalGo (Windows Form)
 3. SharedSignalGo (Shared Project)
 
+# STEP 2: get the appropriate SignalGo Nuget Packages
