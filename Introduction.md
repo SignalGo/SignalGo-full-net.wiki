@@ -12,11 +12,11 @@ SignalGo is different: you can always send and receive data without disconnectin
 
 # What programming languages are supported by SignalGo?
 
-This project was started in .NET framework, it's written completely in C# programming language, but for signalGo are supported both [Java](https://github.com/SignalGo/client-java) and [JavaScript](https://github.com/SignalGo/client-js).
+This project was started in .NET framework, it's written completely in C# programming language, but for SignalGo client are supported both [Java](https://github.com/SignalGo/client-java) and [JavaScript](https://github.com/SignalGo/client-js).
 
 Server and client are available in C#. For  Java and JavaScript only Client is available for now.
 
-# What are .NET supported version??
+# What are the supported versions of .NET?
 * .net35, .net4, .net45+
 * .net standard 1.6+
 * .net core app 1.1+
