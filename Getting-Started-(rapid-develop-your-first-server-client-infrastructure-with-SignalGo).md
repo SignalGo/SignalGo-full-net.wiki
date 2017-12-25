@@ -36,6 +36,27 @@ For **SharedSignalGo** project:
 Add 3 buttons (**start server**, **kill ckients** and **ask client's machine name**) and a richtextbox (to **log events and results**) on the Form.
 
 # STEP 5: prepare UI for ClientSignalGo
-Add 2 buttons (**connect to server**, **Get list of Person**) and a richtextbox (to **log events and results**) on the Form.
+Add 2 buttons (**connect to server**, **get list of persons**), a richtextbox (to **log events and results**) on the Form and a datagridview (to show a list of complex object, in this case a list of Person.
 
-# STEP 6: write methods you want to be executed on Server
+# STEP 6: write classes and Interfaces into the **SharedSignalGo** project
+This is the magic of SignalGo, we will go deep into the mechanism in a separate document. Now, for example, we want to perform these tasks:
+- client must call a method on server that returns to client this message  "Hello from Server to client =>**[Your client's machine name]**"
+- before returning the message to client, server must ask to client it's machine name to get proper **[Your client's machine name]**, assemble the message and then return it to the client
+- client then call a method on server that returns to client a list<Person>  
+
+## 6.1 Add the Person class to SharedSignalGo
+
+We need it to return List<Person> or to other project accessible to both server and client)
+```csharp
+    public class Person
+    {
+        public string Name { get; set; }
+        public string Surname { get; set; }
+        public string Address { get; set; }
+        public int Age { get; set; }
+        public System.Drawing.Bitmap Picture { get; set; }
+    }
+``` 
+
+
+
