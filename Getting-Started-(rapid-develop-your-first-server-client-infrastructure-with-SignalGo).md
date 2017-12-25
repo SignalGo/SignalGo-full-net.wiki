@@ -10,7 +10,7 @@ We will create a server-client infrastructure who can perform these simple basic
 4. Server calls a method on a specific client receiving results
 5. User kills from Server one (or more clients) by clicking "Kill client" button
 
-# STEP 1: create the solution
+# STEP 2: create the solution
 In Visual Studio create a new Solution with **2 Windows Forms projects** (one for client and one for server) and **1 Shared project** (needed for a bunch of necessary interfaces)
 
 Solution **ServerClientSignalGo**:
@@ -18,7 +18,7 @@ Solution **ServerClientSignalGo**:
 2. ClientSignalGo (Windows Forms App)
 3. SharedSignalGo (Shared Project)
 
-# STEP 2: install the SignalGo packages from NuGet
+# STEP 3: install the SignalGo packages from NuGet
 Projects in solution need to be added the appropriate SignalGo NuGet packages. Right click on the project and select "manage NuGet packages" to open the UI package manager where you can search the package to install.
 
 For **ServerSignalGo** project search and install:
@@ -32,6 +32,6 @@ For **ClientSignalGo** project search and install:
 For **SharedSignalGo** project:
 * No SignalGo NuGet package needed
 
-# STEP 3: prepare UI for ServerSignalGo
+# STEP 4: prepare UI for ServerSignalGo
 Add 3 buttons (**btn_start_server**, **btn_kill** and **btn_ask_name**) and a richtextbox (**richtextbox_server**) on the Form.
 You will have something like this:
