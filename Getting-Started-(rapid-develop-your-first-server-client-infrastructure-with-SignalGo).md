@@ -218,3 +218,40 @@ namespace ClientSignalGo
         }
     }
 ``` 
+# STEP 10: write button events for **ServerSignalGo** project
+To start the server, handle the click event of button btn_start
+```csharp
+using SharedSignalGo;
+using SignalGo.Server.Models;
+using SignalGo.Server.ServiceManager;
+// form code here...
+  
+ public static ServerProvider server = new ServerProvider();
+ 
+private void btn_start_server_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (st_main.server.IsStarted == true) 
+                {
+                    return;
+                }
+                else
+                {
+                    server.InitializeService<ServerMethods>();
+                    richtextbox_server.AppendText("Server starting..." + Environment.NewLine);
+                    server.Start("http://192.168.1.12:8080/AppSignalGo");
+                    server.InternalSetting = new SignalGo.Server.Settings.InternalSetting() { IsEnabledDataExchanger = true };
+                    richtextbox_server.AppendText("Server started " + Environment.NewLine);
+                    server.InitializeService<ServerMethods>();
+                    server.RegisterClientCallbackInterfaceService<IClientMethods>();
+                    richtextbox_server.AppendText("Waiting for incoming connections" + Environment.NewLine);
+                   }
+            }
+            catch (Exception ex)
+            {
+                richtextbox_server.AppendText("Error: " + ex.Message + Environment.NewLine);
+            }
+        }
+``` 
+
