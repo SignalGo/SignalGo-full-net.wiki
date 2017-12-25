@@ -6,8 +6,8 @@ Both client and server have an UI (windows forms) user can interact with (usuall
 We will create a server-client infrastructure who can perform these simple basic tasks for example:
 1. User can manually start server on Server UI clicking a button "Start server"
 2. User can connect to server by clicking a button "Connect" on client UI
-3. Client calls a method on Server receiving results.
-4. Server calls a method on a specific client receiving results
+3. Client calls some methods on Server receiving results.
+4. Server calls a method on a specific client receiving results.
 5. User kills from Server one (or more clients) by clicking "Kill client" button
 
 # STEP 2: create the solution
@@ -33,5 +33,9 @@ For **SharedSignalGo** project:
 * No SignalGo NuGet package needed
 
 # STEP 4: prepare UI for ServerSignalGo
-Add 3 buttons (**btn_start_server**, **btn_kill** and **btn_ask_name**) and a richtextbox (**richtextbox_server**) on the Form.
-You will have something like this:
+Add 3 buttons (**start server**, **kill ckients** and **ask client's machine name**) and a richtextbox (to **log events and results**) on the Form.
+
+# STEP 5: prepare UI for ClientSignalGo
+Add 2 buttons (**connect to server**, **Get list of Person**) and a richtextbox (to **log events and results**) on the Form.
+
+# STEP 6: write methods you want to be executed on Server
