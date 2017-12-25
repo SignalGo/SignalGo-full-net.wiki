@@ -33,7 +33,7 @@ For **SharedSignalGo** project:
 * No SignalGo NuGet package needed
 
 # STEP 4: prepare UI for ServerSignalGo
-Add 3 buttons (**start server**, **kill ckients** and **ask client's machine name**) and a richtextbox (to **log events and results**) on the Form.
+Add 3 buttons (**start server**, **kill clients** and **ask client's machine name**) and a richtextbox (to **log events and results**) on the Form.
 
 # STEP 5: prepare UI for ClientSignalGo
 Add 2 buttons (**connect to server**, **get list of persons**), a richtextbox (to **log events and results**) on the Form and a datagridview (to show a list of complex object, in this case a list of Person.
@@ -124,7 +124,7 @@ namespace SharedSignalGo
 ## 7.4 Add the interface IClientMethods to SharedSignalGo for client methods
 This interface defines method prototypes that will be executed on client by a server call. In this example the only method that will be called by server is: 
 - **GetMachineName** that returns string System.Environment.MachineName of the client back to the server  
-the method to kill clients is internally defined in SignalGo, no need to write it.
+the method to kill clients is internally defined in SignalGo (CloseClient method), no need to write it.
 
 ```csharp
 using SignalGo.Shared.DataTypes;
@@ -219,31 +219,36 @@ namespace ClientSignalGo
     }
 ``` 
 # STEP 10: write button events for **ServerSignalGo** project
-To start the server, handle the click event of button btn_start
+To start the server, handle the click event of button "start server"
 ```csharp
 using SharedSignalGo;
 using SignalGo.Server.Models;
 using SignalGo.Server.ServiceManager;
 // form code here...
   
- public static ServerProvider server = new ServerProvider();
+// we declare a new server provider 
+public static ServerProvider server = new ServerProvider();
  
 private void btn_start_server_Click(object sender, EventArgs e)
         {
             try
             {
+//no need to start the server if it's already running
                 if (st_main.server.IsStarted == true) 
                 {
                     return;
                 }
                 else
                 {
+                    //initialize the service registering methods that can be executed on server by clients
                     server.InitializeService<ServerMethods>();
                     richtextbox_server.AppendText("Server starting..." + Environment.NewLine);
+                    //we start the server
                     server.Start("http://192.168.1.12:8080/AppSignalGo");
+                    //set up some settings
                     server.InternalSetting = new SignalGo.Server.Settings.InternalSetting() { IsEnabledDataExchanger = true };
                     richtextbox_server.AppendText("Server started " + Environment.NewLine);
-                    server.InitializeService<ServerMethods>();
+                    //register client callback: the methods the server can execute on clients
                     server.RegisterClientCallbackInterfaceService<IClientMethods>();
                     richtextbox_server.AppendText("Waiting for incoming connections" + Environment.NewLine);
                    }
@@ -253,5 +258,22 @@ private void btn_start_server_Click(object sender, EventArgs e)
                 richtextbox_server.AppendText("Error: " + ex.Message + Environment.NewLine);
             }
         }
-``` 
+ 
+To kill one specific client (the first in this example) we must handle the "kill clients button" click
 
+```csharp
+  private void btn_kill_Click(object sender, EventArgs e)
+         {
+            //get the context manually
+            SignalGo.Server.Models.OperationContext context = new SignalGo.Server.Models.OperationContext();
+            //server is your ServerProvider instance
+            context.ServerBase = st_main.server;
+            var AllClientsConnected = context.AllServerClients;
+            var OneClientRandom = (from p in AllClientsConnected select p).FirstOrDefault();
+            if (OneClientRandom != null)
+            {
+                st_main.server.CloseClient(OneClientRandom.ClientId);
+                richtextbox_server.AppendText("Client: " + OneClientRandom.ClientId + " killed succesfully" + Environment.NewLine);
+            }
+        }
+```
