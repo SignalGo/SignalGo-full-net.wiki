@@ -38,15 +38,40 @@ Add 3 buttons (**start server**, **kill ckients** and **ask client's machine nam
 # STEP 5: prepare UI for ClientSignalGo
 Add 2 buttons (**connect to server**, **get list of persons**), a richtextbox (to **log events and results**) on the Form and a datagridview (to show a list of complex object, in this case a list of Person.
 
-# STEP 6: write classes and Interfaces into the **SharedSignalGo** project
-This is the magic of SignalGo, we will go deep into the mechanism in a separate document. Now, for example, we want to perform these tasks:
-- client must call a method on server that returns to client this message  "Hello from Server to client =>**[Your client's machine name]**"
+# STEP 6: General schema of solution
+Before reading next steps, we have to learn the following basic schema about SignalGo mechanism:
+we must always write **3 interfaces** (only 2 if we don't need awaitable methods)
+- **2 are for methods that client calls on server** ( 1 for the async version of methods, if needed).
+
+**IServerMethodsServerSide** this defines sync methods
+**IServerMethodsClientSide** this is optional. It inherits from IServerMethodsServerSide and here we defines **only** async version of methods written in IServerMethodsServerSide.   
+
+- **1 is for methods that server calls on client**
+
+**IClientMethods** this defines method prototypes that server can call on client to get a result from it.
+  
+We then will write, 
+in **ServerSignalGo** project, the class ServerMethods that inherits from **IServerMethodsServerSide**
+in **ClientSignalGo** project, the class ClientMethods that inherits from **IClientMethods**
+
+All method names written in this classes must correspond, obviously, to the ones written in interfaces. **We must only write Sync version of methods** since SignalGo will handle the correct async version for us (writing async versions will also throw an exception since json can't serialize task<T> objects)
+
+Summarizing, this is how our solution appears:
+
+**ServerClientSignalGo** solution 
+* ServerSignalGo project  (ServerMethods class)
+* ClientSignalGo project  (ClientMethods class)
+* SharedSignalGo project  (IServerMethodsServerSide, IServerMethodsClientSide, IClientMethods interfaces)
+
+# STEP 7: write classes and Interfaces into the **SharedSignalGo** project
+This is the magic of SignalGo, we will go deep into the mechanism in a separate document. Now, in this example, we want to perform these tasks:
+- client must call a method on server that returns to client this message  "Hello from Server to client =>**[Your client's machine name]**"  (output example: "Hello from Server to client => PC-GERSIS"
 - before returning the message to client, server must ask to client it's machine name to get proper **[Your client's machine name]**, assemble the message and then return it to the client
-- client then call a method on server that returns to client a list<Person>  
+- client then call a method on server that returns to client a list<Person>
 
-## 6.1 Add the Person class to SharedSignalGo
+## 7.1 Add the Person class to SharedSignalGo
 
-We need it to return List<Person> or to other project accessible to both server and client)
+We need it later for the method that returns List<Person> to client. You can addo it also to other project accessible to both server and client. It can be also a class coming from Entity Framework for example. 
 ```csharp
     public class Person
     {
@@ -57,6 +82,51 @@ We need it to return List<Person> or to other project accessible to both server 
         public System.Drawing.Bitmap Picture { get; set; }
     }
 ``` 
+## 7.2 Add the interface IServerMethodsServerSide to SharedSignalGo for server methods executed synchronously
+This interface defines method prototypes that will be executed server side. In this example methods that will be called by clients are: 
+- one method **HelloFromServer()** that returns the string "Hello from Server to client => [Your client's machine name]" to client.
+- one method **SendList()** that returns the List<Person> to client.
 
+```csharp
+  namespace SharedSignalGo
+{
+    [ServiceContract("ServerService", InstanceType.SingleInstance)]
+    public interface IServerMethodsServerSide
+    {
+        //methods here will run server side always asyncronously in a separate thread
+        string HelloFromServer();
+        List<Person> SendList();
+    }
+} 
+``` 
+## 7.3 Add the interface IServerMethodsClientSide to SharedSignalGo for server methods executed asynchronously 
+This optional interface is needed to avoid UI freezing on client while executing method on server. 
+It can inherits from IServerMethodsServerSide so we have only to write async prototypes versions of long running methods you want to be executed asynchronously. In this case, assuming that **SendList()** is a long running task, you must write the async version here putting the ASYNC suffix to the original name declared as sync.
+So, the function **SendList()** becomes **Task<List<Person>> SendListAsync()** in this new interface. Here's the code:
 
-
+```csharp
+namespace SharedSignalGo
+{
+    [ServiceContract("ServerService", InstanceType.SingleInstance)]
+    public interface IServerMethodsClientSide: IServerMethodsServerSide 
+    {
+       //This is the async version of SendList method. SignalGo detects the "Async" word and makes the SendList method 
+       //awaitable. Usage: var listPersons = await ServerService.SendListAsync(); 
+        Task<List<Person>> SendListAsync();
+    }
+} 
+``` 
+## 7.4 Add Interface IClientMethods to SharedSignalGo for client methods
+This interface defines method prototypes that will be executed on client by a server call. In this example the only method that will be called by server is: 
+- **GetMachineName** that returns string System.Environment.MachineName of the client back to the server  
+```csharp
+namespace SharedSignalGo
+namespace SignalGoSharedP
+{
+    [ServiceContract("ClientService")]
+    public interface IClientMethods
+    {
+        string GetMachineName();
+    }
+}
+``` 
