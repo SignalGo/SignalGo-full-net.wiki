@@ -8,7 +8,7 @@ We will create a server-client infrastructure who can perform these simple basic
 2. User can connect to server by clicking a button "Connect" on client UI
 3. Client calls some methods on Server receiving results.
 4. Server calls a method on a specific client receiving results.
-5. User kills from Server one (or more clients) by clicking "Kill client" button
+5. User kills, from Server, one or more clients by clicking "Kill client" button
 
 # STEP 2: create the solution
 In Visual Studio create a new Solution with **2 Windows Forms projects** (one for client and one for server) and **1 Shared project** (needed for a bunch of necessary interfaces)
@@ -33,7 +33,7 @@ For **SharedSignalGo** project:
 * No SignalGo NuGet package needed
 
 # STEP 4: prepare UI for ServerSignalGo
-Add 3 buttons (**start server**, **kill clients** and **ask client's machine name**) and a richtextbox (to **log events and results**) on the Form.
+Add 3 buttons (**start server**, **kill clients**) and a richtextbox (to **log events and results**) on the Form.
 
 # STEP 5: prepare UI for ClientSignalGo
 Add 2 buttons (**connect to server**, **get list of persons**), a richtextbox (to **log events and results**) on the Form and a datagridview (to show a list of complex object, in this case a list of Person.
@@ -202,6 +202,8 @@ namespace ServerSignalGo
         }
     }
 }
+
+Please note that **HelloFromServer** contains also a client callback!!!! In fact the server, before giving the result back to client, asks the client to give back it's machine name!!!! This is a good example of SignalGo powerful bi-directional data exchange!  
 ``` 
 # STEP 9: write classes into the **ClientSignalGo** project
 Write the class ClientMethods, inheriting from IClientMethods.
@@ -258,7 +260,7 @@ private void btn_start_server_Click(object sender, EventArgs e)
                 richtextbox_server.AppendText("Error: " + ex.Message + Environment.NewLine);
             }
         }
- 
+``` 
 To kill one specific client (the first in this example) we must handle the "kill clients button" click
 
 ```csharp
