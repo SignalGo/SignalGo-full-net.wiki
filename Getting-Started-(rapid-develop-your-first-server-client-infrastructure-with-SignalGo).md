@@ -43,20 +43,21 @@ Before reading next steps, we have to learn the following basic schema about Sig
 we must always write **3 interfaces** (only 2 if we don't need awaitable methods)
 - **2 are for methods that client calls on server** ( 1 for the async version of methods, if needed).
 
-**IServerMethodsServerSide** this defines sync methods
-**IServerMethodsClientSide** this is optional. It inherits from IServerMethodsServerSide and here we defines **only** async version of methods written in IServerMethodsServerSide.   
+      IServerMethodsServerSide this defines sync methods
+
+      IServerMethodsClientSide this is optional. It inherits from IServerMethodsServerSide and here we defines **only** async version of methods written in IServerMethodsServerSide.   
 
 - **1 is for methods that server calls on client**
 
-**IClientMethods** this defines method prototypes that server can call on client to get a result from it.
+      IClientMethods this defines method prototypes that server can call on client to get a result from it.
   
 We then will write, 
-in **ServerSignalGo** project, the class ServerMethods that inherits from **IServerMethodsServerSide**
-in **ClientSignalGo** project, the class ClientMethods that inherits from **IClientMethods**
+in **ServerSignalGo** project, the class **ServerMethods** that inherits from **IServerMethodsServerSide**
+in **ClientSignalGo** project, the class **ClientMethods** that inherits from **IClientMethods**
 
 All method names written in this classes must correspond, obviously, to the ones written in interfaces. **We must only write Sync version of methods** since SignalGo will handle the correct async version for us (writing async versions will also throw an exception since json can't serialize task<T> objects)
 
-Summarizing, this is how our solution appears:
+Summarizing, this is how our solution appears with classes and interfaces needed by SignalGo:
 
 **ServerClientSignalGo** solution 
 * ServerSignalGo project  (ServerMethods class)
@@ -69,7 +70,7 @@ This is the magic of SignalGo, we will go deep into the mechanism in a separate 
 - before returning the message to client, server must ask to client it's machine name to get proper **[Your client's machine name]**, assemble the message and then return it to the client
 - client then call a method on server that returns to client a list<Person>
 
-## 7.1 Add the Person class to SharedSignalGo
+## 7.1 Add the Person class to SharedSignalGo (needed in this example)
 
 We need it later for the method that returns List<Person> to client. You can addo it also to other project accessible to both server and client. It can be also a class coming from Entity Framework for example. 
 ```csharp
@@ -116,9 +117,11 @@ namespace SharedSignalGo
     }
 } 
 ``` 
-## 7.4 Add Interface IClientMethods to SharedSignalGo for client methods
+## 7.4 Add the interface IClientMethods to SharedSignalGo for client methods
 This interface defines method prototypes that will be executed on client by a server call. In this example the only method that will be called by server is: 
 - **GetMachineName** that returns string System.Environment.MachineName of the client back to the server  
+the method to kill clients is internally defined in SignalGo, no need to write it.
+
 ```csharp
 namespace SharedSignalGo
 namespace SignalGoSharedP
@@ -130,3 +133,68 @@ namespace SignalGoSharedP
     }
 }
 ``` 
+# STEP 8: write classes into the **ServerSignalGo** project
+Write the class ServerMethods, inheriting from IServerMethodsServerSide.
+```csharp
+ namespace Server
+{
+    public class ServerMethods : IServerMethodsServerSide
+    {
+        // Server Side all methods must be not Async since SignalGo will automatically hanlde all in a separate thread
+        // Also task<T> objects cannot be serialized
+
+        public string HelloFromServer()
+        {
+            try
+            {
+                //SERVER HERE CALLS GetMachineName ON THE CLIENT WHO INVOKED HelloFromServer METHOD !!!!!
+                var callback = OperationContext.Current.GetClientCallback<IClientMethods>();
+                string result = callback.GetMachineName();
+                // END SERVER CALL
+
+                return "Hello from Server to client => " + result;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public List<Person> SendList()
+        {
+            try
+            {
+                List<Person> list_persons = new List<Person>();
+                for (int i = 0; i < 5; i++)
+                {
+                    string img64 = "[a valid base64 encoded image here]";
+                    byte[] bytes = Convert.FromBase64String(img64);
+                    Image image;
+                    using (System.IO.MemoryStream ms = new System.IO.MemoryStream(bytes))
+                    {
+                        image = Image.FromStream(ms);
+                    }
+                    Person pr = new Person
+                    {
+                        Name = "Name_" + i,
+                        Surname = "Surname_" + i,
+                        Address = "Adress_" + i,
+                        Age = i,
+                        Picture = new Bitmap(image)
+                    };
+                    list_persons .Add(pr);
+                }
+                return list_persons ;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+    }
+}
+``` 
+
+
+
+
