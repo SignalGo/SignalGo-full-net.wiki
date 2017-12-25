@@ -229,7 +229,7 @@ using SignalGo.Server.ServiceManager;
 // form code here...
   
 // we declare a new server provider 
-public static ServerProvider server = new ServerProvider();
+ServerProvider server = new ServerProvider();
  
 private void btn_start_server_Click(object sender, EventArgs e)
         {
@@ -261,7 +261,7 @@ private void btn_start_server_Click(object sender, EventArgs e)
             }
         }
 ``` 
-To kill one specific client (the first in this example) we must handle the "kill clients button" click
+To kill one specific client (the first in this example) we must handle the "kill clients" button click event
 
 ```csharp
   private void btn_kill_Click(object sender, EventArgs e)
@@ -277,5 +277,72 @@ To kill one specific client (the first in this example) we must handle the "kill
                 st_main.server.CloseClient(OneClientRandom.ClientId);
                 richtextbox_server.AppendText("Client: " + OneClientRandom.ClientId + " killed succesfully" + Environment.NewLine);
             }
+        }
+```
+# STEP 11: write button events for **ClientSignalGo** project
+To connect to the server, handle the click event of button "connect to server"
+```csharp
+using SharedSignalGo;
+// form code here...
+  ClientMethods callbacks;
+  IServerMethodsClientSide ServerService;
+  ClientProvider connector = new ClientProvider();
+ string serverAdress = "http://192.168.1.12:8080/AppSignalGo";
+  private async void btn_connect_ClickAsync(object sender, EventArgs e)
+        {
+            {
+                try
+                {
+                    richTexBoxClient.AppendText("Connecting to Server..." + Environment.NewLine);
+                  //this action prevent freezing the UI  
+                  await Task.Run((Action)(() =>
+                    {
+                        connector.Connect(serverAdress );
+                    }));
+                    richTexBoxClient.AppendText("Registering services" + Environment.NewLine);
+                    //register the server callback
+                    callbacks = connector.RegisterServerCallback<ClientMethods>();
+                    //register the interface defining the async methods
+                    ServerService = connector.RegisterClientServiceInterfaceWrapper<IServerMethodsClientSide>();
+                    richTexBoxClient.AppendText("Services registered" + Environment.NewLine);
+                    richTexBoxClient.AppendText("Connection esablished with " + serverAdress  + " Your ID is " + connector.ClientId + Environment.NewLine);
+                    //we call the method on server and print it into the richtextbox once received
+                    var res = ServerService.HelloFromServer();
+                    richTexBoxClient.AppendText(res + Environment.NewLine);
+                    //in this action wwe handle OnDisconnected action of this client
+                    connector.OnDisconnected = () =>
+                     {
+                         this.Invoke((Action)(() =>
+                         {
+                             {
+                                 this.Close();
+                                 this.Dispose();
+                             }
+                         }));
+                     };
+                }
+                catch (Exception ex)
+                {
+                    richTexBoxClient.AppendText(ex.Message + Environment.NewLine);
+                }
+            }
+        }
+```
+
+To retrieve the list of persons from the server, handle the click event of button "get list of persons"
+```csharp
+  private async void btn_persons_ClickAsync(object sender, EventArgs e)
+        {
+            richTexBoxClient.AppendText("Receiving Persons data. Wait..." + Environment.NewLine);
+            //we call the async version of SendList on server. This prevent UI freezing while running this task on server
+            var listPersons = await ServerService.SendListAsync();
+            richTexBoxClient.AppendText("Persons received" + Environment.NewLine);
+            //instantiate a bindingsource and bind list<Person> to it
+            BindingSource bsource = new BindingSource
+            {
+                DataSource = listPersons
+            };
+            // then bind the bindingsource to the datagridview to visualize resutls
+            dataGridViewPersons.DataSource = bsource;
         }
 ```
