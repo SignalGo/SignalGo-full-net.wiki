@@ -220,7 +220,7 @@ namespace ClientSignalGo
         }
     }
 ``` 
-# STEP 10: write button events for **ServerSignalGo** project
+# STEP 10: write events for **ServerSignalGo** project
 To start the server, handle the click event of button "start server"
 ```csharp
 using SharedSignalGo;
@@ -279,7 +279,7 @@ To kill one specific client (the first in this example) we must handle the "kill
             }
         }
 ```
-# STEP 11: write button events for **ClientSignalGo** project
+# STEP 11: write events for **ClientSignalGo** project
 To connect to the server, handle the click event of button "connect to server"
 ```csharp
 using SharedSignalGo;
@@ -315,8 +315,8 @@ using SharedSignalGo;
                          this.Invoke((Action)(() =>
                          {
                              {
+                                //non MDI form: close will dispose too
                                  this.Close();
-                                 this.Dispose();
                              }
                          }));
                      };
@@ -344,5 +344,12 @@ To retrieve the list of persons from the server, handle the click event of butto
             };
             // then bind the bindingsource to the datagridview to visualize resutls
             dataGridViewPersons.DataSource = bsource;
+        }
+```
+Let's handle resource release on closing the main form:
+```csharp
+   private void F_client_FormClosing(object sender, FormClosingEventArgs e)
+        {
+           connector.Dispose();
         }
 ```
