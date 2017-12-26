@@ -121,6 +121,10 @@ namespace SharedSignalGo
     }
 } 
 ``` 
+When using in main App, service must register **always** IServerMethodsClientSide interface! Since it inherits from IServerMethodsServerSide SignalGo will have both the sync and async versions of your methods!
+If you don't need async versions of your methods, we omit to write IServerMethodsClientSide and, obviously, we must register IServerMethodsServerSide interface.
+
+
 ## 7.4 Add the interface IClientMethods to SharedSignalGo for client methods
 This interface defines method prototypes that will be executed on client by a server call. In this example the only method that will be called by server is: 
 - **GetMachineName** that returns string System.Environment.MachineName of the client back to the server  
