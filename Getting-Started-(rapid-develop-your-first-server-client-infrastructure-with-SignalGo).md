@@ -40,12 +40,13 @@ Add 2 buttons (**connect to server**, **get list of persons**), a richtextbox (t
 
 # STEP 6: General schema of solution
 Before reading next steps, we have to learn the following basic schema about SignalGo mechanism:
-we must always write **3 interfaces** (only 2 if we don't need awaitable methods)
+we must always write **2 interfaces** (3 if we want SignalGo handle automatically awaitable methods )
 - **2 are for methods that client calls on server** ( 1 for the async version of methods, if needed).
 
-      IServerMethodsServerSide this defines sync methods
+      IServerMethodsServerSide this defines sync methods (mandatory)
 
-      IServerMethodsClientSide this is optional. It inherits from IServerMethodsServerSide and here we defines **only** async version of methods written in IServerMethodsServerSide.   
+      IServerMethodsClientSide this is optional. It inherits from IServerMethodsServerSide and here we defines **only** async version of methods written in IServerMethodsServerSide. SignalGo will execute these methods on another thread to prevent UI block for long running tasks.   
+Same result can be obtained without it but in client code you muist use something like this: var result = await Task.Run(() => MyServerService.MySyncMethod(param));
 
 - **1 is for methods that server calls on client**
 
