@@ -45,8 +45,7 @@ we must always write **2 interfaces** (3 if we want SignalGo handle automaticall
 
       IServerMethodsServerSide this defines sync methods (mandatory)
 
-      IServerMethodsClientSide this is optional. It inherits from IServerMethodsServerSide and here we defines **only** async version of methods written in IServerMethodsServerSide. SignalGo will execute these methods on another thread to prevent UI block for long running tasks.   
-Same result can be obtained without it but in client code you muist use something like this: var result = await Task.Run(() => MyServerService.MySyncMethod(param));
+      IServerMethodsClientSide this is optional. It inherits from IServerMethodsServerSide and here we defines **only** async version of methods written in IServerMethodsServerSide. SignalGo will execute these methods on another thread to prevent UI block for long running tasks. Usage will be: var result = await MyServerService.MyMethodAsync(params)). Without this interface the same result can be obtained in client code using something like this: var result = await Task.Run(() => MyServerService.MySyncMethod(params));
 
 - **1 is for methods that server calls on client**
 
@@ -103,7 +102,7 @@ using System.Collections.Generic;
     }
 } 
 ``` 
-## 7.3 Add the interface IServerMethodsClientSide to SharedSignalGo for server methods executed asynchronously 
+## 7.3 If you want let SignalGo handle automatically client UI responsiveness allowing you to use something like var result = await MyServerService.MyMethodAsync(params), add the interface IServerMethodsClientSide to SharedSignalGo for server methods executed asynchronously 
 This optional interface is needed to avoid UI freezing on client while executing method on server. 
 It can inherits from IServerMethodsServerSide so we have only to write async prototypes versions of long running methods you want to be executed asynchronously. In this case, assuming that **SendList()** is a long running task, you must write the async version here putting the ASYNC suffix to the original name declared as sync.
 So, the function **SendList()** becomes **Task<List<Person>> SendListAsync()** in this new interface. Here's the code:
