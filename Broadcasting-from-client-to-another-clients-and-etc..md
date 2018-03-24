@@ -7,7 +7,7 @@ In broadcast service you create interface service and create class in client sid
 C# examples (shared interface service):
 
 ```csharp
-    [ServiceContract("SignalGoTestClientService")]
+[SignalGo.Shared.DataTypes.ServiceContract("SignalGoTestClientService", ServiceType.ClientService, InstanceType = SignalGo.Shared.DataTypes.InstanceType.SingleInstance)]
     public interface ISignalGoClientMethods
     {
         void HelloSignalGo(string hello);
@@ -22,9 +22,9 @@ static void Main(string[] args)
             // create instance of your server listener
             SignalGo.Server.ServiceManager.ServerProvider server = new SignalGo.Server.ServiceManager.ServerProvider();
             //register your service class that have implemented methods (not interfaces)
-            server.InitializeService<TestServerModel>();
+            server.RegisterServerService<TestServerModel>();
             //register your client callback methods to server fo broadcasting system
-            server.RegisterClientCallbackInterfaceService<ISignalGoClientMethods>();
+            server.RegisterClientService<ISignalGoClientMethods>();
             //start your server provider (your server address is important for client to connect)
             server.Start("http://localhost:1132/SignalGoTestService");
             //this code hold windows close and don't let him to close after read one line this will be close.
@@ -33,6 +33,7 @@ static void Main(string[] args)
 ```
 
 In client side you need impelement that service interface and methods for example:
+
 ```csharp
     public class ClientCallback : ISignalGoClientMethods
     {
@@ -51,7 +52,7 @@ In client side you need impelement that service interface and methods for exampl
 
 Now the question is How to call clients methods in server?
 For this work you need use the OperationContext class to access client and its callbacks.
-For example in your server side:
+For example in your server side (this code is working on server methods when client is called not outside there):
 ```csharp
             //get all clients and call interface methods
             foreach (var call in SignalGo.Server.Models.OperationContext.Current.GetAllClientCallbackList<ISignalGoClientMethods>())
@@ -75,6 +76,14 @@ SignalGo.Server.Models.OperationContext context = new SignalGo.Server.Models.Ope
 //server is your ServerProvider instance
 context.ServerBase = server;
 ```
+
+or:
+
+```csharp
+//server is your ServerProvider instance
+var allClients = server.GetAllClientServices<ISignalGoClientMethods>();
+```
+
 there is to more methods to manage clients callbacks.read [OperationContext](https://github.com/SignalGo/SignalGo-full-net/wiki/OperationContext-and-Broadcasting-and-clients-managements-in-server-side)
 
 # [C# sample source project](https://github.com/SignalGo/csharp-sample)
