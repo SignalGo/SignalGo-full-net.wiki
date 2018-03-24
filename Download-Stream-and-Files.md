@@ -11,7 +11,7 @@ Follow these easy step to set up your raw data exchanger with SignalGo!
 
 1.make your service interface wrapper:
 ```csharp
-    [ServiceContract("ProfileStorageManagerService", InstanceType.SingleInstance)]
+    [ServiceContract("ProfileStorageManagerService", ServiceType.StreamService, InstanceType.SingleInstance)]
     public interface IProfileStorageManager
     {
         StreamInfo<DateTime> DownloadProfileImage(int userId, string fileName);
@@ -55,7 +55,7 @@ Follow these easy step to set up your raw data exchanger with SignalGo!
 ```csharp
 ServerProvider provider = new ServerProvider();
 //another provider plan
-provider.RegisterStreamService<ProfileStorageManager>();
+provider.RegisterServerService<ProfileStorageManager>();
 //start your provider code
 ```
 ## Step 3 : call and download in **Client Side**
