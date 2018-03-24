@@ -9,7 +9,7 @@ So I think this is better for you if your service interface project be separated
                 //connect to your server must have full address that your server is listen
                 provider.Connect("http://localhost:1132/SignalGoTestService");
                 //register your service interfacce for client
-                var testServerModel = provider.RegisterClientServiceInterfaceWrapper<ITestServerModel>();
+                var testServerModel = provider.RegisterServerServiceInterfaceWrapper<ITestServerModel>();
                 //call server method and return value from your server to client
                 var result = testServerModel.HelloWorld("ali");
                 //print your result to console
@@ -19,9 +19,9 @@ So I think this is better for you if your service interface project be separated
 SignalGo have another way to register your service interface like:
 
 ```csharp
-var testServerModel = provider.RegisterClientServiceDynamic<ITestServerModel>();
+var testServerModel = provider.RegisterServerServiceDynamic<ITestServerModel>();
 //or
-var testServerModel = provider.RegisterClientServiceDynamic("TestServerModel");
+var testServerModel = provider.RegisterServerServiceDynamic("TestServerModel");
 ```
 
 # [C# sample source project](https://github.com/SignalGo/csharp-sample)
