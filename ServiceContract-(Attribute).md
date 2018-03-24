@@ -4,7 +4,7 @@ If your service interface have implemented another interfaces signalGo dont igno
 
 For Example:
 ```csharp
-    [SignalGo.Shared.DataTypes.ServiceContract("TestServerModel")]
+    [SignalGo.Shared.DataTypes.ServiceContract("TestServerModel", ServiceType.ServerService, InstanceType = SignalGo.Shared.DataTypes.InstanceType.SingleInstance)]
     public interface ITestServerModel
     {
         Tuple<string> HelloWorld(string yourName);
@@ -20,7 +20,7 @@ If we have this:
         Tuple<bool> Logout(string yourName);
     }
 
-    [SignalGo.Shared.DataTypes.ServiceContract("TestServerModel")]
+    [SignalGo.Shared.DataTypes.ServiceContract("TestServerModel", ServiceType.ServerService, InstanceType = SignalGo.Shared.DataTypes.InstanceType.SingleInstance)]
     public interface ITestServerModel : ITestServerModelBase
     {
         Tuple<string> HelloWorld(string yourName);
@@ -48,9 +48,24 @@ Just one instance will be create in runtime when clients are connected,if you ha
 * **MultipeInstance:**
 Create instance of service class per client connection,if you have 20 connection in your server you will have 20 instance of your service class in memory (this is default value of attribute if you don't set this value)
 
+## ServiceType Parameter
+
+ServiceType parameter will help you to change plan of service class methods that client need, server will create your services class in runtime when client connection is established.
+You can change the plan with four types:
+* **ServerService:**
+that mean is your server class is service of server that have methods and client can call that methods.
+* **ClientService:**
+when your service is your client side service that have methods and server can call that methods.
+* **HttpService:**
+when your service is your server side service that have methods and client can call that methods by http protocol calls.
+* **StreamService:**
+when your service is your server side service that have stream methods and client can call that methods to download or upload service.
+
+
+
 ## Example:
 ```csharp
-    [SignalGo.Shared.DataTypes.ServiceContract("TestServerModel", SignalGo.Shared.DataTypes.InstanceType.SingleInstance)]
+    [SignalGo.Shared.DataTypes.ServiceContract("TestServerModel", ServiceType.ServerService, InstanceType = SignalGo.Shared.DataTypes.InstanceType.SingleInstance)]
     public interface ITestServerModel : ITestServerModelBase
     {
         Tuple<string> HelloWorld(string yourName);
