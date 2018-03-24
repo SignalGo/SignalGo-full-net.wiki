@@ -3,7 +3,7 @@ After you learn it [ServiceContractAttribute](https://github.com/SignalGo/Signal
 for example we have an interface that is our sevice level methods.
 
 ```csharp
-    [SignalGo.Shared.DataTypes.ServiceContract("TestServerModel")]
+    [SignalGo.Shared.DataTypes.ServiceContract("TestServerModel", ServiceType.ServerService, InstanceType = SignalGo.Shared.DataTypes.InstanceType.SingleInstance)]
     public interface ITestServerModel
     {
         Tuple<string> HelloWorld(string yourName);
