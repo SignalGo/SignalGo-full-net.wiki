@@ -30,7 +30,7 @@ static void Main(string[] args)
             // create instance of your server listener
             SignalGo.Server.ServiceManager.ServerProvider server = new SignalGo.Server.ServiceManager.ServerProvider();
             //register your service class that have implemented methods (not interfaces)
-            server.InitializeService<TestServerModel>();
+            server.RegisterServerService<TestServerModel>();
             //start your server provider (your server address is important for client to connect)
             server.Start("http://localhost:1132/SignalGoTestService");
             //this code hold windows close and don't let him to close after read one line this will be close.
