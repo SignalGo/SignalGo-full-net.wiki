@@ -12,7 +12,7 @@ SignalGo streaming is instade of your client connection that make new tcp connec
 
 1.make your service interface wrapper:
 ```csharp
-    [ServiceContract("ProfileStorageManagerService", InstanceType.SingleInstance)]
+    [ServiceContract("ProfileStorageManagerService", ServiceType.StreamService, InstanceType.SingleInstance)]
     public interface IProfileStorageManager
     {
         MessageContract UploadProfileImage(string fileName, StreamInfo<string> streamInfo);
@@ -61,7 +61,7 @@ public class ProfileStorageManager : IProfileStorageManager
 ```csharp
 ServerProvider provider = new ServerProvider();
 //another provider plan
-provider.RegisterStreamService<ProfileStorageManager>();
+provider.RegisterServerService<ProfileStorageManager>();
 //start your provider code
 ```
 
