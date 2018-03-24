@@ -8,33 +8,33 @@ OperationContext is a static class that help you to manage clients and context o
             var client = OperationContext.Current.Clients;
 
             //get all callbacks of client that you can broadcast to them
-            var allCallbacks = OperationContext.Current.GetAllClientCallbackList<IClientCallbackInterface>();
+            var allCallbacks = OperationContext.Current.GetAllClientServices<IClientCallbackInterface>();
 
             //get all callbacks of client that you can broadcast to them but not current client called this method
-            var allCallbacksButMe = OperationContext.Current.GetAllClientCallbackListButMe<IClientCallbackInterface>();
+            var allCallbacksButMe = OperationContext.Current.GetAllClientServicesButMe<IClientCallbackInterface>();
 
             //get all callbacks context (with clientinfo,session and ip and etc) of client that you can broadcast to them but not current client called this method
-            var allCallbacksButMeContext = OperationContext.Current.GetAllClientCallbackListButMeOfClientContext<IClientCallbackInterface>();
+            var allCallbacksButMeContext = OperationContext.Current.GetAllClientServicesButMe<IClientCallbackInterface>();
 
             //get all callbacks context (with clientinfo,session and ip and etc) of client that you can broadcast to them
-            var allCallbacksContext = OperationContext.Current.GetAllClientCallbackListOfClientContext<IClientCallbackInterface>();
+            var allCallbacksContext = OperationContext.Current.GetAllClientClientContextServices<IClientCallbackInterface>();
 
             //get current client callback or get client callback by session or client info
-            var allCurrentCallbacks = OperationContext.Current.GetClientCallback<IClientCallbackInterface>();
+            var allCurrentCallbacks = OperationContext.Current.GetClientService<IClientCallbackInterface>();
 
             //get current client callback context (with clientinfo,session and ip and etc) or get client callback by session or client info
-            var allCurrentCallbacksContext = OperationContext.Current.GetClientCallbackOfClientContext<IClientCallbackInterface>();
+            var allCurrentCallbacksContext = OperationContext.Current.GetClientContextService<IClientCallbackInterface>();
 
             //get all callbacks of clients with linq query that you can broadcast to them but not current client called this method
-            var queryCallbacks = OperationContext.Current.GetQueryClientCallbackList<IClientCallbackInterface>();
+            var queryCallbacks = OperationContext.Current.GetListOfClientServices<IClientCallbackInterface>();
 
             //get all callbacks context (with clientinfo,session and ip and etc) of clients with linq query that you can broadcast to them but not current client called this method
-            var queryCallbacksContext = OperationContext.Current.GetQueryClientCallbackListOfClientContext<IClientCallbackInterface>();
+            var queryCallbacksContext = OperationContext.Current.GetListOfClientContextServices<IClientCallbackInterface>();
 
             //get all callbacks context (with clientinfo,session and ip and etc) of clients with ignore parameter linq query (you will take client that is not exist list parameter) broadcast to them
-            var withoutQueryCallbacksContext = OperationContext.Current.GetQueryClientCallbackWithoutListOfClientContext<IClientCallbackInterface>();
+            var withoutQueryCallbacksContext = OperationContext.Current.GetListOfExcludeClientContextServices<IClientCallbackInterface>();
             //get all callbacks context of clients with ignore parameter linq query (you will take client that is not exist list parameter) broadcast to them
-            var withoutQueryCallbacks = OperationContext.Current.GetQueryClientCallbackWithoutList<IClientCallbackInterface>();
+            var withoutQueryCallbacks = OperationContext.Current.GetListOfExcludeClientServices<IClientCallbackInterface>();
 ```
 
 You can get a single instance service with this method (single instance is used on [ServiceContractAttribute](https://github.com/SignalGo/SignalGo-full-net/wiki/ServiceContract-%28Attribute%29)):
