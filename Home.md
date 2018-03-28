@@ -4,6 +4,8 @@ Welcome to the SignalGo-full-net wiki!
 
 ## Learn with samples
 * **Client And Server**
+
+    * [[ServiceContract Attribute|ServiceContract-(Attribute)]]
     * [[Service Providers|Service Providers (Server Side Example)]]
     * [[Client Providers|Client Providers (Client Side Example)]]
     * [[Broadcasting System|Broadcasting-from-client-to-another-clients-and-etc.]]
@@ -14,9 +16,6 @@ Welcome to the SignalGo-full-net wiki!
 
 * **Data Exchanger Customization**
     * [[Send and recieve complex objects|Send-and-recieve-complex-objects]]
-
-* **Attributes**
-    * [[ServiceContract|ServiceContract-(Attribute)]]
 
 * **Streaming**
     * [[Download Stream and Files|Download Stream and Files]]
