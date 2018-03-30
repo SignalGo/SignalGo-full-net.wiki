@@ -93,3 +93,16 @@ if you want do data exchanger on runtime for an instance of object or types in i
             return results;
         }
 ```
+
+# Use Bind Attribute on method parameters:
+
+
+```csharp
+    [SignalGo.Shared.DataTypes.ServiceContract("TestServerModel", ServiceType.ServerService, InstanceType = SignalGo.Shared.DataTypes.InstanceType.SingleInstance)]
+    public interface ITestServerModel
+    {
+bool HelloBind([Bind(Include = "Id")]UserInfoTest userInfoTest, [Bind(Exclude = "Username")]UserInfoTest userInfoTest2,
+            [Bind(Includes = new string[] { "Id", "Username" })]UserInfoTest userInfoTest3);
+    }
+```
+
