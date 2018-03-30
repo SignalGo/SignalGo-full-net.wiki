@@ -16,7 +16,7 @@ Welcome to the SignalGo-full-net wiki!
 
 * **Data Exchanger Customization**
     * [[Send and recieve complex objects|Send-and-recieve-complex-objects]]
-
+    * [[CustomDataExchanger and Bind (Attribute)|CustomDataExchanger and Bind (Attribute)]]
 * **Streaming**
     * [[Download Stream and Files|Download Stream and Files]]
     * [[Upload Stream and Files|Upload Stream and Files]]
