@@ -66,4 +66,30 @@ If you want doing limitation for outgoing call just set LimitationMode = LimitEx
 If you want doing limitation for both of incomming call and outgoing call just set LimitationMode = LimitExchangeType.Both
 
 
+## Runtime usage:
 
+if you want do data exchanger on runtime for an instance of object or types in if condition or etc just use DataExchanger class.
+
+### Examples:
+
+```csharp
+        public List<PostInfoTest> GetCustomPostsOfUser(int userId)
+        {
+            List<PostInfoTest> results = new List<PostInfoTest>();
+            results.Add(new PostInfoTest() { Id = 1, PostSecurityLink = "securityLink", Text = "hello guys...", Title = "work finished" });
+            results.Add(new PostInfoTest() { Id = 2, PostSecurityLink = "securityLink2", Text = "today were good but...", Title = "good day" });
+            results.Add(new PostInfoTest() { Id = 3, PostSecurityLink = "securityLink3", Text = "today were bad but...", Title = "bad day" });
+            results.Add(new PostInfoTest() { Id = 4, PostSecurityLink = "securityLink4", Text = "today were bad but...", Title = "bad day" });
+            results.Add(new PostInfoTest() { Id = 5, PostSecurityLink = "securityLink5", Text = "today were bad but...", Title = "bad day" });
+            results.Add(new PostInfoTest() { Id = 6, PostSecurityLink = "securityLink6", Text = "today were bad but...", Title = "bad day" });
+            results.Add(new PostInfoTest() { Id = 7, PostSecurityLink = "securityLink7", Text = "today were bad but...", Title = "bad day" });
+
+            //ignore object of results[6]
+            DataExchanger.Ignore(results[6]);
+            //ignore "PostSecurityLink" property of results[5]
+            DataExchanger.Ignore(results[5], "PostSecurityLink");
+            //take only "Id" property of results[4]
+            DataExchanger.TakeOnly(results[4], "Id");
+            return results;
+        }
+```
