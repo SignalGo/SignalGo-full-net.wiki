@@ -1,11 +1,13 @@
-With this attributes you can limit send and receive any class and property of class or methods and method parameters.
-Why we must using the data exchanger attributes?
+CustomDataExchanger and Bind attributes are a powerful way to fine tune what you want to exchange across the network with SignalGo. 
+With this attributes you can limit sending and receiving any object (class, property of class, method parameters etc.)
+You can use data exchanger attributes for example when:
 
-1. We don't want to send some properties or types to client or receive from clients.
+1. You don't want to send/receive one or more  properties or types to/from client.
 
-2. This limitation will help us to improvement our server or client speed of send and receive data,because server or client don't send any data that we don't need them.
+2. You need speed tranfer optimization. In fact you limit to exchange only data really needed. All unnecessary objects 
+ are simply not exchanged: less band used.
 
-3. Security reason,for exmaple you don't want send Password property to client insinde of any methods or you don't want to receive permission property from client because you are save all data to database with 1 line of code and you are using model of database that you don't want to change model and don't want to set null of properties manually in methods.
+3. If you need security tuning. For example, if you don't want send Password property, or send it in any method you don't need to set it NULL manually, just ignore it with attributes (or also using supplied class for already instantiated objects).
 
 # How to use?
 
@@ -54,21 +56,21 @@ Use CustomDataExchangerAttribute over server method:
 
 * ExchangeType:
 
-Type of data Exchanging that you want send or ignore properties or classes.
-If you want ignore some of properties or ignore some types just set ExchangeType = CustomDataExchangerType.Ignore .
-If you want take some of properties or some types just set ExchangeType = CustomDataExchangerType.TakeOnly .
+Type of Exchanging that you want to set to allow sending or ignoring properties or classes.
+If you want ignore some of properties or ignore some types just set ExchangeType = CustomDataExchangerType.Ignore.
+If you want take some of properties or some types just set ExchangeType = CustomDataExchangerType.TakeOnly.
 
 * LimitationMode:
 
-Mode of limitation plan that you want limit exchanger for incomming data or outgoing data,when client is calling server method this is incomming call from client to server and if server want return a result to client after client called this is outgoing call from server to client.
-If you want doing limitation for incomming call just set LimitationMode = LimitExchangeType.IncomingCall
-If you want doing limitation for outgoing call just set LimitationMode = LimitExchangeType.OutgoingCall
-If you want doing limitation for both of incomming call and outgoing call just set LimitationMode = LimitExchangeType.Both
+The plan who sets limitations of the exchanger for incoming/outgoing data data. When a client calls a server method this is incoming call from the client to the server. When the server wants to return a result to the client after the client itself called a method, this is an outgoing call from the server to the client.
+If you want to set a limit on incomming calls just set LimitationMode = LimitExchangeType.IncomingCall
+If you want to set a limit on outgoing calls just set LimitationMode = LimitExchangeType.OutgoingCall
+If you want to set a limit on both incomming and outgoing calls just set LimitationMode = LimitExchangeType.Both
 
 
-## Runtime usage:
+## Runtime usage for already instantiated objects:
 
-if you want do data exchanger on runtime for an instance of object or types in if condition or etc just use DataExchanger class.
+if you want use the DataExchanger power at runtime on instances of objects or types or in if conditions etc. just use DataExchanger class.
 
 ### Examples:
 
@@ -94,7 +96,7 @@ if you want do data exchanger on runtime for an instance of object or types in i
         }
 ```
 
-# Use Bind Attribute on method parameters:
+# Use of the Bind Attribute on method parameters:
 
 
 ```csharp
