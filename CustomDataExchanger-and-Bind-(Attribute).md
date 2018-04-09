@@ -63,9 +63,9 @@ If you want take some of properties or some types just set ExchangeType = Custom
 * LimitationMode:
 
 The plan who sets limitations of the exchanger for incoming/outgoing data data. When a client calls a server method this is incoming call from the client to the server. When the server wants to return a result to the client after the client itself called a method, this is an outgoing call from the server to the client.
-If you want to set a limit on incomming calls just set LimitationMode = LimitExchangeType.IncomingCall
+If you want to set a limit on incoming calls just set LimitationMode = LimitExchangeType.IncomingCall
 If you want to set a limit on outgoing calls just set LimitationMode = LimitExchangeType.OutgoingCall
-If you want to set a limit on both incomming and outgoing calls just set LimitationMode = LimitExchangeType.Both
+If you want to set a limit on both incoming and outgoing calls just set LimitationMode = LimitExchangeType.Both
 
 
 ## Runtime usage for already instantiated objects:
