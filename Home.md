@@ -5,7 +5,7 @@ Welcome to the SignalGo-full-net wiki!
 
 ## Learn with samples
 * **Simple usage**
-
+    * [[Signalgo Server HelloWorld|Signalgo-server-HelloWorld]]
 * **Client And Server**
 
     * [[ServiceContract Attribute|ServiceContract-(Attribute)]]
