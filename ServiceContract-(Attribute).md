@@ -39,6 +39,17 @@ Logout,HelloWorld
 Why "Login" method is not inside our service-level?
 because our ServiceContract attribute is top of "ITestServerModel" interface and "Login" method is outside of service contract-level, is in its parent not its child or itself.
 
+## However you could make your server service without interfaces.
+Example:
+
+```csharp
+    [SignalGo.Shared.DataTypes.ServiceContract("TestServerModel", ServiceType.ServerService, InstanceType = SignalGo.Shared.DataTypes.InstanceType.SingleInstance)]
+    public class TestServerModel
+    {
+        Tuple<string> HelloWorld(string yourName);
+    }
+```
+
 ## InstanceType Parameter
 
 InstanceType parameter help you to change plan of service class instance, server will create your services class in runtime when client connection is established.
@@ -53,13 +64,15 @@ Create instance of service class per client connection,if you have 20 connection
 ServiceType parameter will help you to change plan of service class methods that client need, server will create your services class in runtime when client connection is established.
 You can change the plan with four types:
 * **ServerService:**
-that mean is your server class is service of server that have methods and client can call that methods.
+your server class is service of server that have methods and client can call that methods it will use duplex protocol.
 * **ClientService:**
 when your service is your client side service that have methods and server can call that methods.
 * **HttpService:**
 when your service is your server side service that have methods and client can call that methods by http protocol calls.
 * **StreamService:**
 when your service is your server side service that have stream methods and client can call that methods to download or upload service.
+* **OneWayService:**
+this works http service but not used http protocol, it's signalgo protocol oneway mean after client send data and call a server service, client connection will close from server.
 
 
 
@@ -71,3 +84,7 @@ when your service is your server side service that have stream methods and clien
         Tuple<string> HelloWorld(string yourName);
     }
 ```
+
+## Sample source?
+check here:
+https://github.com/SignalGo/signalgo-samples
