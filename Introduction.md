@@ -6,7 +6,7 @@ You can send and receive any data from clients to server and from server to clie
 
 # What is the difference between SignalGo and Http Requests?
 
-Http uses TCP but when client connects to server, it just sends header and get response. Then closes connection. It cannot again send headers once got response and get response again. Http is not a duplex data transfer mechanism. It's a very obsolete protocol for data exchange.
+Http uses TCP but when client connects to server, it just sends header and get response. Then closes connection. It cannot again send headers once got response and get response again. Http is not a duplex data transfer mechanism. It's a very obsolete protocol for data exchange, anyway signalgo is support http and https
 
 SignalGo is different: you can always send and receive data without disconnecting from server.
 
@@ -15,7 +15,5 @@ SignalGo is different: you can always send and receive data without disconnectin
 This project was started in .NET framework, it's written completely in C# programming language and you can use both client and server with any of .NET supported language (VB.NET for example). For [Java](https://github.com/SignalGo/client-java) and [JavaScript](https://github.com/SignalGo/client-js) only client is available for now.
 
 # What are the supported versions of .NET?
-* .net35, .net4, .net45+
-* .net standard 1.6+
-* .net core app 1.1+
-* .net portable
+* .net35 +
+* .net standard 1.6 +
