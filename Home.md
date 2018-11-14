@@ -4,6 +4,8 @@ Welcome to the SignalGo-full-net wiki!
 * [Installations and Requirements](https://github.com/SignalGo/SignalGo-full-net/wiki/Installations-and-Requirements)
 
 ## Learn with samples
+* **Simple usage**
+
 * **Client And Server**
 
     * [[ServiceContract Attribute|ServiceContract-(Attribute)]]
