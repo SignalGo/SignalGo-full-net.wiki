@@ -25,6 +25,6 @@ Welcome to the SignalGo-full-net wiki!
     * [[Upload Stream and Files|Upload Stream and Files]]
 
 * **Validation Rules**
-
+    * [[Simple Validation Rule|Simple-Validation-Rule]]
 * **Extensions**
     * [[Add Service Reference Auto generate all services and models in client side|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]]
