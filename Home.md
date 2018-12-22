@@ -24,5 +24,7 @@ Welcome to the SignalGo-full-net wiki!
     * [[Download Stream and Files|Download Stream and Files]]
     * [[Upload Stream and Files|Upload Stream and Files]]
 
+* **Validation Rules**
+
 * **Extensions**
     * [[Add Service Reference Auto generate all services and models in client side|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]]
