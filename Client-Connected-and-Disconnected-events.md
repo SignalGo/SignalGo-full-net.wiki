@@ -1,6 +1,6 @@
 ```csharp
                 //one client connected
-                server.OnConnectedClientAction = (client) =>
+                server.OnClientConnectedAction = (client) =>
                 {
                     client.OnDisconnected = () =>
                     {
@@ -9,7 +9,7 @@
                 };
 
                 //or another way to detect client disconneced:
-                server.OnDisconnectedClientAction= (client) =>
+                server.OnClientDisconnectedAction = (client) =>
                 {
 
                 };
