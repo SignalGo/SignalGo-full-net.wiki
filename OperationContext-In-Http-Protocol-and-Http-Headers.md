@@ -112,3 +112,18 @@ http://localhost:8520/Authentication/Login?userName="testUserName"&password=123
 
 then check Authentication with call:
 http://localhost:8520/Authentication/CheckWhoAmI
+
+
+
+## How to use http headers?
+
+```csharp
+                //for request headers
+                if (OperationContext.Current.HttpClient.RequestHeaders.TryGetValue("content-length", out string[] contentLengthValues))
+                {
+                    var value = contentLengthValues.FirstOrDefault();
+                }
+                //for response header example
+                OperationContext.Current.HttpClient.ResponseHeaders.Add("Content-Type", "application/json");
+
+```
