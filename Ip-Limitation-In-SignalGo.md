@@ -5,7 +5,7 @@ in this example clients with addresses "123.123.162.169" and "321.528.123.144" a
         [SignalGo.Server.DataTypes.ClientLimitation(AllowAccessList = new string[] { "123.123.162.169" , "321.528.123.144" })]
         public MessageContract RemoveTagInfo(int tagId)
         {
-            //logic code exmaple
+            //code logic
             return null;
         }
 ```
@@ -15,7 +15,7 @@ in this example the client with "2.2.162.169" ip address is not authorized to ca
         [SignalGo.Server.DataTypes.ClientLimitation(DenyAccessList = new string[] { "2.2.162.169" })]
         public MessageContract RemoveTagInfo(int tagId)
         {
-            //logic code exmaple
+            //code logic
             return null;
         }
 ```
@@ -32,16 +32,16 @@ You can do also real time customization of SignalGo Ip limitation feature like i
         /// <returns></returns>
         public override string[] GetAllowAccessIpAddresses()
         {
-            //return code to allow ip addresses
+            //code logic to authorize ip addresses
         }
 
         /// <summary>
-        /// return every client you don't want allow them
+        /// return every client you don't want to authorize
         /// </summary>
         /// <returns></returns>
         public override string[] GetDenyAccessIpAddresses()
         {
-            //return code to deny ip addresses
+            //code logic to deny ip addresses
         }
     }
 ```
