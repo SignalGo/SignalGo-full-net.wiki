@@ -59,7 +59,7 @@ You can do also real time customization of SignalGo Ip limitation feature like i
 to use it just use MyClientLimitationAttribute on your methods like here:
 
 ```csharp
-        [MyClientLimitation()]
+        [MyClientLimitation]
         public MessageContract RemoveTagInfo(int tagId)
         {
             //code logic
