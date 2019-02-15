@@ -56,7 +56,7 @@ You can do also real time customization of SignalGo Ip limitation feature like i
     }
 ```
 
-to use it just use MyClientLimitationAttribute on your methods:
+to use it just use MyClientLimitationAttribute on your methods like here:
 
 ```csharp
         [MyClientLimitation()]
@@ -66,3 +66,4 @@ to use it just use MyClientLimitationAttribute on your methods:
             return null;
         }
 ```
+Please note that I wrote only MyClientLimitation and not MyClientLimitationAttribute following C# convention!
