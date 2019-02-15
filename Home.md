@@ -6,6 +6,7 @@
 ## Learn with samples
 * **Simple usage**
     * [[Signalgo Server HelloWorld|Signalgo-server-HelloWorld]]
+
 * **Client And Server**
 
     * [[ServiceContract Attribute|ServiceContract-(Attribute)]]
@@ -18,13 +19,23 @@
     * [[Async Awaitable Methods|Async-Awaitable-Methods]]
 
 * **Data Exchanger Customization**
+
     * [[Send and recieve complex objects|Send-and-recieve-complex-objects]]
     * [[CustomDataExchanger and Bind (Attribute)|CustomDataExchanger and Bind (Attribute)]]
+
 * **Streaming**
+
     * [[Download Stream and Files|Download Stream and Files]]
     * [[Upload Stream and Files|Upload Stream and Files]]
 
 * **Validation Rules**
+
     * [[Simple Validation Rule|Simple-Validation-Rule]]
+
+* **Security**
+
+    * [[Ip Limitation In SignalGo]]
+    * [[Https]]
 * **Extensions**
+
     * [[Add Service Reference Auto generate all services and models in client side|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]]
