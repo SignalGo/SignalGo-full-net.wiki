@@ -1,6 +1,6 @@
 SignalGo has a simple and well designed architecture to broadcast messages from client other client(s) or server to client(s). To achieve this you to manage broadcasting system server side. Clients don't have direct access to other clients. This is by design for security reason. That's why you must manage broadcasting system for clients server side.
 
-If you read [Server Provider Examples](https://github.com/SignalGo/SignalGo-full-net/wiki/Service-Providers-%28Server-Side-Example%29) you can easy create broadcasting class and service, because this is reverse service level creation. for example in your server services your first created interface and next you created class in server side that implemented service interface and client just need that interface to call methods.
+If you read [Server Provider Examples](https://github.com/SignalGo/SignalGo-full-net/wiki/Service-Providers-%28Server-Side-Example%29) you see that it's trivial to create broadcasting class and service, because this is reverse service level creation. for example in your server services your first created interface and next you created class in server side that implemented service interface and client just need that interface to call methods.
 
 In broadcast service you create interface service and create class in client side that implemented service interface and server just need that interface to call client methods.
 
