@@ -2,7 +2,7 @@ Signalgo support http and https protocols too, but in signalgo every protocols a
 
 lets start:
 
-#1.Create an setting example for your operation context:
+## 1.Create a setting example for your operation context:
 
 ```csharp
     /// <summary>
@@ -58,4 +58,33 @@ lets start:
         /// </summary>
         public bool IsNormalUser { get; set; }
     }
+```
+
+## 2.Use your setting in you login or authentication method like this:
+
+```csharp
+        public string Login(string userName, string password)
+        {
+            //sample for  use entity framework database
+            using (ExpertContext context = new ExpertContext())
+            {
+                //example of query to users table
+                UserInfo user = context.UserInfoes.FirstOrDefault(x => x.UserName == userName x.Password == password);
+                //if username and password was wrong
+                if (user == null)
+                    return "UsernameOrPasswordIncorrect";
+                //generate a guid token
+                string userToken = Guid.NewGuid().ToString();
+                //authenticate user to signalgo system
+                OperationContext<CurrentUserInfo>.CurrentSetting = new CurrentUserInfo()
+                {
+                    UserInfo = user,
+                    ExpireDateTime = DateTime.Now.AddDays(1),
+                    Session = userToken,
+                    IsAdmin = user.Id == 1,
+                    IsNormalUser = true
+                };
+                return "success login";
+            }
+        }
 ```
