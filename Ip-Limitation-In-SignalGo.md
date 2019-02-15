@@ -33,6 +33,11 @@ You can do also real time customization of SignalGo Ip limitation feature like i
         public override string[] GetAllowAccessIpAddresses()
         {
             //code logic to authorize ip addresses
+            //if userid == 1 then just "125.235.211.25" ip can call this method else every ip address has not access to call method
+            if (SignalGo.Server.Models.OperationContext<MyCurrentUser>.UserId == 1)
+                return new string[] { "125.235.211.25" };
+            else
+                return null;
         }
 
         /// <summary>
@@ -42,6 +47,11 @@ You can do also real time customization of SignalGo Ip limitation feature like i
         public override string[] GetDenyAccessIpAddresses()
         {
             //code logic to deny ip addresses
+            //if userid == 1 then just "125.235.211.25" ip cannot call this method else every ip address have access to call method
+            if (SignalGo.Server.Models.OperationContext<MyCurrentUser>.UserId == 2)
+                return new string[] { "125.235.211.25" };
+            else
+                return null;
         }
     }
 ```
