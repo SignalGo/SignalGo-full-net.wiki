@@ -46,4 +46,4 @@ You can do also real time customization of SignalGo Ip limitation feature like i
     }
 ```
 
-for use it just use MyClientLimitationAttribute over your methods. 
+to use it just use MyClientLimitationAttribute on your methods. 
