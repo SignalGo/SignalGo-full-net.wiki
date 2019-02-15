@@ -12,7 +12,7 @@
     * [[ServiceContract Attribute|ServiceContract-(Attribute)]]
     * [[Service Providers|Service Providers (Server Side Example)]]
     * [[Client Providers|Client Providers (Client Side Example)]]
-    * [[Broadcasting System|Broadcasting-from-client-to-another-clients-and-etc.]]
+    * [[Broadcasting System|Broadcasting-from-client-to-other-clients-and-etc.]]
     * [[OperationContext And Broadcasting|OperationContext-and-Broadcasting-and-clients-managements-in-server-side]]
     * [[Client Connected and Disconnected events|Client-Connected-and-Disconnected-events]]
     * [[AsyncActions|AsyncActions]]
