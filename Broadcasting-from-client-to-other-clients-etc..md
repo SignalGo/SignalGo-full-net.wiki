@@ -31,7 +31,7 @@ static void Main(string[] args)
         }
 ```
 
-Client side we need implement the service interface and methods. For example:
+Client side we need to implement the service interface and methods. For example:
 
 ```csharp
     public class ClientCallback : ISignalGoClientMethods
@@ -51,7 +51,7 @@ Client side we need implement the service interface and methods. For example:
 
 The question now is: how we can call clients methods server side?
 We need to use OperationContext class to access client and its callbacks.
-For example, server side (this code is working on server methods when client is called not outside there):
+For example, server side:
 ```csharp
             //get all clients and call interface methods
             foreach (var call in SignalGo.Server.Models.OperationContext.Current.GetAllClientCallbackList<ISignalGoClientMethods>())
@@ -68,7 +68,7 @@ For example, server side (this code is working on server methods when client is 
             }
 ```
 
-Note: if SignalGo.Server.Models.OperationContext.Current value were null that mean is you call this outside server methods when clients are called, if you want access to client inside of new thread or outside of service methods when client called you can create instance manualy like:
+Note: if SignalGo.Server.Models.OperationContext.Current value were null this means that is called outside server methods when clients are called, if you want to access the client inside of new thread or outside of service methods you can create instance manually like this:
 
 ```csharp
 SignalGo.Server.Models.OperationContext context = new SignalGo.Server.Models.OperationContext();
@@ -83,6 +83,6 @@ or:
 var allClients = server.GetAllClientServices<ISignalGoClientMethods>();
 ```
 
-there is to more methods to manage clients callbacks.read [OperationContext](https://github.com/SignalGo/SignalGo-full-net/wiki/OperationContext-and-Broadcasting-and-clients-managements-in-server-side)
+there are many ways to manage clients callbacks. For further informations please read [OperationContext](https://github.com/SignalGo/SignalGo-full-net/wiki/OperationContext-and-Broadcasting-and-clients-managements-in-server-side)
 
 # [C# sample source project](https://github.com/SignalGo/csharp-sample)
