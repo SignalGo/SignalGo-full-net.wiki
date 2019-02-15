@@ -63,6 +63,10 @@ lets start:
 ## 2.Use your setting in you login or authentication method like this:
 
 ```csharp
+ //create Authentication service with http protocol
+ [ServiceContract("Authentication", ServiceType.HttpService, InstanceType.SingleInstance)]
+ public class AuthenticationService
+ {
         public string Login(string userName, string password)
         {
             //sample for  use entity framework database
@@ -87,4 +91,24 @@ lets start:
                 return "success login";
             }
         }
+
+        /// <summary>
+        /// check who called this method
+        /// </summary>
+        /// <returns></returns>
+        public string CheckWhoAmI()
+        {
+            if (CurrentUserInfo.Current == null)
+                return "user is not loggined";
+            return CurrentUserInfo.Current.UserInfo.UserName;
+        }
+ }
 ```
+
+## 3.Call your service with http protocol (everywhere you can,postman,browser etc):
+
+call this in browser:
+http://localhost:8520/Authentication/Login?userName="test user name"&password="test password"
+
+then check Authentication with call:
+http://localhost:8520/Authentication/CheckWhoAmI
