@@ -1,8 +1,6 @@
-You can do limit clients IP addresses from your server side services.just use ClientLimitation attributes over your methods that you want limit it
-
-Fallow examples:
-
-in this example every clients those has ("123.123.162.169" , "321.528.123.144") ips they can call your "RemoveTagInfo" method:
+You can limit client IP addresses server side. Just use ClientLimitation attribute on methods you want to limit
+Examples:
+in this example clients with addresses "123.123.162.169" and "321.528.123.144" are authorized to call your "RemoveTagInfo" method:
 ```csharp
         [SignalGo.Server.DataTypes.ClientLimitation(AllowAccessList = new string[] { "123.123.162.169" , "321.528.123.144" })]
         public MessageContract RemoveTagInfo(int tagId)
@@ -12,7 +10,7 @@ in this example every clients those has ("123.123.162.169" , "321.528.123.144") 
         }
 ```
 
-in this example every clients those has "2.2.162.169" ip they cannot call your "RemoveTagInfo" method:
+in this example the client with "2.2.162.169" ip address is not authorized to call "RemoveTagInfo" method:
 ```csharp
         [SignalGo.Server.DataTypes.ClientLimitation(DenyAccessList = new string[] { "2.2.162.169" })]
         public MessageContract RemoveTagInfo(int tagId)
@@ -23,13 +21,13 @@ in this example every clients those has "2.2.162.169" ip they cannot call your "
 ```
 
 
-you can customize signalgo ip limitation in real time too, fallow this example:
+You can do also real time customization of SignalGo Ip limitation feature like in this example:
 
 ```csharp
     public class MyClientLimitationAttribute : SignalGo.Server.DataTypes.ClientLimitationAttribute
     {
         /// <summary>
-        /// return every client you want allow them
+        /// returns clients you want authorize
         /// </summary>
         /// <returns></returns>
         public override string[] GetAllowAccessIpAddresses()
