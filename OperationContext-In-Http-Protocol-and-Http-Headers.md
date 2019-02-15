@@ -108,7 +108,7 @@ lets start:
 ## 3.Call your service with http protocol (everywhere you can,postman,browser etc):
 
 call this in browser:
-http://localhost:8520/Authentication/Login?userName="test user name"&password="test password"
+http://localhost:8520/Authentication/Login?userName="testUserName"&password="testPassword"
 
 then check Authentication with call:
 http://localhost:8520/Authentication/CheckWhoAmI
