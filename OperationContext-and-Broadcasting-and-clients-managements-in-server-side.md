@@ -75,3 +75,18 @@ Like:
         }
     }
 ```
+
+## Note: get OperationContext from async methods:
+
+### 1. get the context at beginning of method
+```csharp
+OperationContext currentContext = OperationContext.Current;
+```
+### 2. then use
+
+```csharp
+OperationContextBase.SetSetting(new CurrentUserInfo() { IsAdmin = user.IsAdmin, Key = Guid.NewGuid().ToString() }, currentContext);
+```
+
+Why?
+because async await methods always running in another thread, if you use OperationContext.Current this will return null because signalgo will lost Current context in another thread,so we need to save current context from first line of method for use later.
