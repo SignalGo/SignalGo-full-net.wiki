@@ -90,3 +90,6 @@ OperationContextBase.SetSetting(new CurrentUserInfo() { IsAdmin = user.IsAdmin, 
 
 Why?
 because async await methods always running in another thread, if you use OperationContext.Current this will return null because signalgo will lost Current context in another thread,so we need to save current context from first line of method for use later.
+
+what is CurrentUserInfo? read here:
+[[OperationContext In Http Protocol and Http Headers|OperationContext-In-Http-Protocol-and-Http-Headers]]
