@@ -20,7 +20,6 @@
 * **OperationContext And Broadcasting**
     * [[Broadcasting System|Broadcasting-from-client-to-other-clients-etc.]]
     * [[OperationContext And Broadcasting|OperationContext-and-Broadcasting-and-clients-managements-in-server-side]]
-    * [[OperationContext In Http Protocol and Http Headers]]
     * [[OperationContext In Http Protocol and Http Headers|OperationContext-In-Http-Protocol-and-Http-Headers]]
 
 * **Data Exchanger Customization**
@@ -40,7 +39,7 @@
 * **Security**
 
     * [[Ip Limitation In SignalGo]]
-    * [[Https]]
+    * [[Https|Https-and-SSL]]
 * **Extensions**
 
     * [[Add Service Reference Auto generate all services and models in client side|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]]
