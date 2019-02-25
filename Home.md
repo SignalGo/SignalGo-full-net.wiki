@@ -43,3 +43,6 @@
 * **Extensions**
 
     * [[Add Service Reference Auto generate all services and models in client side|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]]
+
+* **Notes**
+    * [[Visual Studio Extension (VSIX) Code Generator|Visual-Studio-Extension-(VSIX)---Code-Generator]]
