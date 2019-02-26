@@ -8,22 +8,14 @@ Follow these easy step to set up your raw data exchanger with SignalGo!
 ## Step 1 : make your download method in **Server Side**
 
 ### How to use download stream from client?
+In new version of signalgo all services will generate automatically for client side with visual studio [[extension|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]],so you can use you services very easy.
 
-1.make your service interface wrapper:
+note: your download methods must use StreamInfo for return value, you can make <T> generic for StreamInfo for send custom result to client
+
+1.in server side make your service methods like this example:
 ```csharp
     [ServiceContract("ProfileStorageManagerService", ServiceType.StreamService, InstanceType.SingleInstance)]
-    public interface IProfileStorageManager
-    {
-        StreamInfo<DateTime> DownloadProfileImage(int userId, string fileName);
-    }
-```
-2.your download methods must use StreamInfo for return value.
-
-3.you can make <T> generic for StreamInfo for send result to client.
-
-4.implement your interface in server side and make your method and plan:
-```csharp
-    public class ProfileStorageManager : IProfileStorageManager
+    public class ProfileStorageManager
     {
         public StreamInfo<DateTime> DownloadProfileImage(int userId, string fileName)
         {
@@ -48,7 +40,7 @@ Follow these easy step to set up your raw data exchanger with SignalGo!
     }
 ```
 
-5.SignalGo automatic dispose your stream after sent to client or client disconnected.
+note: SignalGo automatic dispose your stream after sent to client or client disconnected.
 
 ## Step 2 : register your stream service class in **Server Side**
 
@@ -60,13 +52,15 @@ provider.RegisterServerService<ProfileStorageManager>();
 ```
 ## Step 3 : call and download in **Client Side**
 
-1.Register your storage interface in client provider:
+In signalgo new version all services will generate automatically for client side with visual studio [[extension|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]],so you can use you services very easy.
+
+1.use your stream service in client provider (ProfileStorageManager is generated automatically in client side with visual studio code generator):
 ```csharp
-CurrentProvider = new ClientProvider();
+var clientProvider = new ClientProvider();
 //connect to your server
-CurrentProvider.Connect("your server address here");
-//register your stream interface
-var profileStorageManagerService = CurrentProvider.RegisterStreamServiceInterfaceWrapper<IProfileStorageManager>();
+clientProvider.Connect("your server address here");
+//clientProvider is your ClientProvider instance for duplex connection
+var profileStorageManagerService = new yourServerNamespace.StreamServices.ProfileStorageManager(clientProvider);
 
 //use your service
 using(var streamInfo = profileStorageManagerService.DownloadProfileImage(1234, "test file name"))
@@ -76,7 +70,7 @@ using(var streamInfo = profileStorageManagerService.DownloadProfileImage(1234, "
      {
           var bytes = new byte[1024];
           var readCount = streamInfo.Stream.Read(bytes, 0, bytes.Length);
-          //another plan
+          //logics
      }
 }
 ```
