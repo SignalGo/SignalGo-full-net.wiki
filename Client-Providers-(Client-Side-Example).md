@@ -2,7 +2,7 @@ After create your [server side project](Service-Providers-(Server-Side-Example))
 
 In signalgo new version all services will generate automatically for client side with visual studio [[extension|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]],so you can use you services very easy.
 
-### 1. Example for ServerServices (duplex rel-time services):
+### 1. Example for ServerServices (duplex real-time services):
 
 ```csharp
                 //your client connector that will be connect to your server
