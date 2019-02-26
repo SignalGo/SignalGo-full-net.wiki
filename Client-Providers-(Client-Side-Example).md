@@ -1,7 +1,8 @@
 After create your [server side project](Service-Providers-(Server-Side-Example)) you must create your client side project for connect to your server.
 
-In the client side you just need your interface service not your service class that have implemented methods.
-So I think this is better for you if your service interface project be separated from your service class projects because you dont need create your service interfaces again for your client side this will make easy way for you to manage your services when you just add reference from service interface project to your client project.
+In signalgo new version all services will generate automatically for client side with visual studio [[extension|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]],so you can use you services very easy.
+
+### 1. Example for ServerServices (duplex rel-time services):
 
 ```csharp
                 //your client connector that will be connect to your server
@@ -9,19 +10,26 @@ So I think this is better for you if your service interface project be separated
                 //connect to your server must have full address that your server is listen
                 provider.Connect("http://localhost:1132/SignalGoTestService");
                 //register your service interfacce for client
-                var testServerModel = provider.RegisterServerServiceInterfaceWrapper<ITestServerModel>();
+                //AuthenticationService is you service class name in server side that generated in client side with the namespace you add in signal visual studio extension
+
+                ServicesNameSpace.Interfaces.IAuthenticationService authenticationService = provider.RegisterServerService<ServicesNameSpace.ServerServices.AuthenticationService>();
                 //call server method and return value from your server to client
-                var result = testServerModel.HelloWorld("ali");
+                var result = authenticationService.HelloWorld("ali");
+                //for async call
+                var result2 = await authenticationService.HelloWorldAsync("ali");
                 //print your result to console
                 Console.WriteLine(result.Item1);
 ```
-
-SignalGo have another way to register your service interface like:
-
+### 2. Example for HttpServices:
 ```csharp
-var testServerModel = provider.RegisterServerServiceDynamic<ITestServerModel>();
-//or
-var testServerModel = provider.RegisterServerServiceDynamic("TestServerModel");
+                ServicesNameSpace.Interfaces.IAuthenticationService authenticationService = new ServicesNameSpace.HttpServices.AuthenticationService("http://localhost:1132",new SignalGo.Client.HttpClient() {
+ Encoding= System.Text.Encoding.UTF8 });
+                //call server method and return value from your server to client
+                var result = authenticationService.HelloWorld("ali");
+                //for async call
+                var result2 = await authenticationService.HelloWorldAsync("ali");
+                //print your result to console
+                Console.WriteLine(result.Item1);
 ```
 
 # [C# sample source project](https://github.com/SignalGo/csharp-sample)
