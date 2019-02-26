@@ -1,35 +1,28 @@
-SignalGo supports streaming easy and faster than another protocol to send or receive files and streams.
+SignalGo supports streaming file(s) in an easy way and it's faster than other protocols to send or receive files and streams over the network
 
-### Why we should use signalGo streaming system?
-SignalGo is using json to serialize and deserialize data and that is not supports streaming system and if you want send byte data to server or receive signalgo must convert it to json (to string or base64 string) and this will go to make large data to send or receive however this way make busy your methods calls from client to server or etc.
-
-SignalGo streaming is instade of your client connection that make new tcp connection and not use json to send byte array and file that will send and receive direct bytes.
-
+### Why should we use signalGo streaming system?
+SignalGo uses json to serialize and deserialize data. As you know streaming is not supported natively and if you want to send byte[] data to/from server Signalgo should first convert it to json (tipically in form of base64 string), serialize and once data has been received it must be deserialized and converted back fron base64 to byte[]. This is a very slow pattern and lacks rapidly resources, leading easily to a "memory overflow" exception for large files. It's definitively inefficient. SignalGo has its own mechanism to permit to stream large files without these issues. 
+SignalGo creates a new tcp connection inside the established connection and uses it to send or recevive stream data. It doesn't use json for bytes[] streaming!
+Follow these easy step to set up your raw data exchanger with SignalGo!
 ## Step 1 : make your upload method in **Server Side**
 
-### How to use upload stream from client?
+### How to make upload stream in server?
 
+## Step 1 : make your download method in **Server Side**
 
-1.make your service interface wrapper:
+### How to use download stream from client?
+In new version of signalgo all services will generate automatically for client side with visual studio [[extension|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]],so you can use you services very easy.
+
+Note: your upload methods must have one StreamInfo paramter for read stream data.you can make <T> generic for StreamInfo for send data from client to server or make it in parameters
+
+In server side make your service methods like this example:
 ```csharp
     [ServiceContract("ProfileStorageManagerService", ServiceType.StreamService, InstanceType.SingleInstance)]
-    public interface IProfileStorageManager
+    public class ProfileStorageManager
     {
-        MessageContract UploadProfileImage(string fileName, StreamInfo<string> streamInfo);
-    }
-```
-2.your upload methods must have one StreamInfo paramter for read stream data.
-
-3.you can make <T> generic for StreamInfo for send data from client to server or make it in parameters
-
-4.implement your interface in server side and make your method and plan:
-
-```csharp
-public class ProfileStorageManager : IProfileStorageManager
-    {
-        public MessageContract UploadProfileImage(string fileName, StreamInfo<string> streamInfo)
+public MessageContract UploadProfileImage(string fileName, StreamInfo<string> streamInfo)
         {
-            //you can use OperationContext<T> to get your client setting with client id if you dont have client plan ignore it
+            //you can use OperationContext<T> to get your client setting with client id if you dont have client plan ignore it (you can read about OperationContext in wiki too)
             var currentUserSetting = OperationContext<YourSettingClass>.GetCurrent(streamInfo.ClientId);
             string filePath = "your file path to save";
 
@@ -56,6 +49,7 @@ public class ProfileStorageManager : IProfileStorageManager
     }
 ```
 
+
 ## Step 2 : register your stream service class in **Server Side**
 
 ```csharp
@@ -67,13 +61,16 @@ provider.RegisterServerService<ProfileStorageManager>();
 
 
 ## Step 3 : call and upload in Client Side
+1. In signalgo new version all services will generate automatically for client side with visual studio [[extension|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]],so you can use you services very easy.
+
+2. Use your stream service in client provider (ProfileStorageManager is generated automatically in client side with visual studio code generator):
 
 ```csharp
             CurrentProvider = new ClientProvider();
             //connect to your server
             CurrentProvider.Connect("your server address to connect");
 
-            var profileStorageManagerService = CurrentProvider.RegisterStreamServiceInterfaceWrapper<IProfileStorageManager>();
+            var profileStorageManagerService = new yourServerNamespace.StreamServices.ProfileStorageManager(clientProvider);
 
                     using (var stream = new File.Open("your file address on disk",FileMode.Open, FileAccess.Write, FileShare.None))
                     {
