@@ -10,7 +10,7 @@ Follow these easy step to set up your raw data exchanger with SignalGo!
 ### How to use download stream from client?
 In new version of signalgo all services will generate automatically for client side with visual studio [[extension|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]],so you can use you services very easy.
 
-note: your download methods must use StreamInfo for return value, you can make <T> generic for StreamInfo for send custom result to client
+Note: your download methods must use StreamInfo for return value, you can make <T> generic for StreamInfo for send custom result to client
 
 In server side make your service methods like this example:
 ```csharp
