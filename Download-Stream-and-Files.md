@@ -12,7 +12,7 @@ In new version of signalgo all services will generate automatically for client s
 
 note: your download methods must use StreamInfo for return value, you can make <T> generic for StreamInfo for send custom result to client
 
-1.in server side make your service methods like this example:
+In server side make your service methods like this example:
 ```csharp
     [ServiceContract("ProfileStorageManagerService", ServiceType.StreamService, InstanceType.SingleInstance)]
     public class ProfileStorageManager
@@ -52,9 +52,9 @@ provider.RegisterServerService<ProfileStorageManager>();
 ```
 ## Step 3 : call and download in **Client Side**
 
-In signalgo new version all services will generate automatically for client side with visual studio [[extension|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]],so you can use you services very easy.
+1. In signalgo new version all services will generate automatically for client side with visual studio [[extension|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]],so you can use you services very easy.
 
-1.use your stream service in client provider (ProfileStorageManager is generated automatically in client side with visual studio code generator):
+2. Use your stream service in client provider (ProfileStorageManager is generated automatically in client side with visual studio code generator):
 ```csharp
 var clientProvider = new ClientProvider();
 //connect to your server
