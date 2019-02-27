@@ -1,4 +1,4 @@
-SignalGo supports streaming file(s) in an easy way and it's faster than other protocols to send or receive files and streams over the network
+SignalGo supports streaming file(s) in a very easy way and it's faster than other protocols in sending and receiving files and streams over the network.
 
 ### Why should we use signalGo streaming system?
 SignalGo uses json to serialize and deserialize data. As you know streaming is not supported natively and if you want to send byte[] data to/from server Signalgo should first convert it to json (tipically in form of base64 string), serialize and once data has been received it must be deserialized and converted back fron base64 to byte[]. This is a very slow pattern and lacks rapidly resources, leading easily to a "memory overflow" exception for large files. It's definitively inefficient. SignalGo has its own mechanism to permit to stream large files without these issues. 
