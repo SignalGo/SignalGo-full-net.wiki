@@ -1,10 +1,10 @@
-If you host signalgo services in IIS, it will automatically handles https from iis and you don't need change anythings, but if you want use ssl in pure signalgo (console server application) try this example:
+If you host SignalGo services in IIS (Internet Information Services), it will automatically handle https directly from IIS. If you want to enable ssl in a pure SignalGo server-client infrastructure, (for example server is a console application running on a Virtual Private Server), then you must provide your certificate in very few codes. Check this this example:
 
 ```csharp
-//open you Certificate file path
-System.Security.Cryptography.X509Certificates.X509Certificate2 ca1 = new System.Security.Cryptography.X509Certificates.X509Certificate2(fileName);
-//set your server provider as https (provider is instance of ServerProvider)
+//Open your certificate providing its file path
+System.Security.Cryptography.X509Certificates.X509Certificate2 MyCertificate = new System.Security.Cryptography.X509Certificates.X509Certificate2(fileName);
+//Set your server provider as https (provider is an instance of ServerProvider)
 provider.ProviderSetting.HttpSetting.IsHttps = true;
-//set your Certificate to serverprobider setting
-provider.ProviderSetting.HttpSetting.X509Certificate = ca1;
+//tell your server provider to use the provided certificate 
+provider.ProviderSetting.HttpSetting.X509Certificate = MyCertificate;
 ```
