@@ -5,14 +5,14 @@ SignalGo uses json to serialize and deserialize data. As you know streaming is n
 SignalGo creates a new tcp connection inside the established connection and uses it to send or recevive stream data. It doesn't use json for bytes[] streaming!
 Follow these easy step to set up your raw data exchanger with SignalGo!
 
-## Step 1 : make your download method in **Server Side**
+## Step 1 : Write your download method  **Server Side**
 
-### How to use download stream from client?
-In new version of signalgo all services will generate automatically for client side with visual studio [[extension|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]],so you can use you services very easy.
+### How to download stream from client?
+In SignalGo's new version all services interfaces and clases will be automatically generated client side directly with Visual Studio [[extension|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]], so you can use you services very easy.
 
-Note: your download methods must use StreamInfo for return value, you can make <T> generic for StreamInfo for send custom result to client
+Note: your download methods must use StreamInfo as return value, you can make generic <T> for StreamInfo to send custom result to client.
 
-In server side make your service methods like this example:
+Server side write your service methods like the one in this example:
 ```csharp
     [ServiceContract("ProfileStorageManagerService", ServiceType.StreamService, InstanceType.SingleInstance)]
     public class ProfileStorageManager
@@ -40,9 +40,9 @@ In server side make your service methods like this example:
     }
 ```
 
-note: SignalGo automatic dispose your stream after sent to client or client disconnected.
+note: SignalGo automatically disposes your stream after sending to client or in csase the client gets disconnected.
 
-## Step 2 : register your stream service class in **Server Side**
+## Step 2 : register your stream service(s) class(es) **Server Side**
 
 ```csharp
 ServerProvider provider = new ServerProvider();
@@ -50,11 +50,11 @@ ServerProvider provider = new ServerProvider();
 provider.RegisterServerService<ProfileStorageManager>();
 //start your provider code
 ```
-## Step 3 : call and download in **Client Side**
+## Step 3 : call the download method  **Client Side**
 
-1. In signalgo new version all services will generate automatically for client side with visual studio [[extension|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]],so you can use you services very easy.
+1. In Signalgo's new version all services and classes are automatically generated client side with Visual Studio using  [[extension|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]], so you can use you services very easily.
 
-2. Use your stream service in client provider (ProfileStorageManager is generated automatically in client side with visual studio code generator):
+2. Use your stream service in client provider (ProfileStorageManager is generated automatically client side with Visual Studio extension code generator):
 ```csharp
 var clientProvider = new ClientProvider();
 //connect to your server
