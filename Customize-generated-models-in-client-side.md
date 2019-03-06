@@ -1,7 +1,7 @@
 Signalgo visual studio extenstion allows to customize generated models client side.
 Let's consider, for example, we have server side a **LanguaGeInfo** class with "**Id**" and "**Name**" properties. How can I add client side a new property "**IsEdited**"?
 If we change something server side we loose everything client side because the VS extension re-creates all services references from zero. 
-With **ModelMap attribute **(a SignalGo magic) we can do this!! 
+With **ModelMap attribute** (a SignalGo magic) we can do this!! 
 
 In this tutorial we will change generated models and keep the ability to re-generate services.
 
