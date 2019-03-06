@@ -1,4 +1,7 @@
-Signalgo visual studio extenstion let you to customize generated models in client side, for example server model has "Id" and "Name" properties but you want add "IsEdited" as new property.as you know if you change generated references and classs directly you will lost everything after update services,but in this tutorial you will change generated models without lost anythings.
+Signalgo visual studio extenstion allows to customize generated models client side.
+Let's consider, for example, we have server side a LanguaGeInfo class with "Id" and "Name" properties. How can I add client side a new property "IsEdited"?
+If we change something server side we loose everything client side because the VS extension re-creates all services references from zero
+this tutorial you will change generated models without lost anythings.
 
 ## Step 1
 Create ModelsMap Folder in your client project that has your signalgo generated services.
