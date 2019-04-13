@@ -2,9 +2,7 @@ SignalGo supports streaming file(s) in a very easy way and it's faster than othe
 
 ### Why should we use signalGo streaming system?
 SignalGo uses json to serialize and deserialize data. As you know streaming is not supported natively and if you want to send byte[] data to/from server Signalgo should first convert it to json (tipically in form of base64 string), serialize and once data has been received it must be deserialized and converted back fron base64 to byte[]. This is a very slow pattern and lacks rapidly resources, leading easily to a "memory overflow" exception for large files. It's definitively inefficient. SignalGo has its own mechanism to permit to stream large files without these issues. 
-SignalGo creates a new tcp connection inside the established connection and uses it to send or recevive stream data. It doesn't use json for bytes[] streaming!
-**IMPORTANT: you cannot use SignalGo streaming service if your server app is hosted in IIS**
-Follow these easy step to set up your raw data exchanger with SignalGo!
+SignalGo creates a new tcp connection inside the established connection and uses it to send or recevive stream data. It doesn't use json for bytes[] streaming! **IMPORTANT: you cannot use SignalGo streaming service if your server app is hosted in IIS**. Follow these easy step to set up your raw data exchanger with SignalGo!
 
 ## Step 1 : Write your download method  **Server Side**
 
