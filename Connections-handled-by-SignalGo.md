@@ -2,5 +2,5 @@ Before starting using SignalGo it's Important to learn how it works and what kin
 
 # CONNECTIONS
 SignalGo handles 2 types of connections:
-- One way connectionS
+- One way connections
 - Duplex connections
