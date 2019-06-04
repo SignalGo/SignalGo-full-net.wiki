@@ -43,6 +43,7 @@ Example:
             });
 ```
 when client desconnected from server ConnectAsyncAutoReconnect method always try to connect to server again so you don't need manage your connection.
+if you used ConnectAsyncAutoReconnect method you don't need use Connect or ConnectAsync method.ConnectAsyncAutoReconnect is enough
 
 ### Note:
 
