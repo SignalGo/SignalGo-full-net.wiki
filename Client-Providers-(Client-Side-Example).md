@@ -47,10 +47,9 @@ if you used ConnectAsyncAutoReconnect method you don't need use Connect or Conne
 
 ### Note:
 
-Ok, Lets fix your problems then I will document them.
-ClientProvider is for duplex protocols (like WebSockets or signalgo duplex protocol) if you using HttpService over your service you don't need use ClientProvider.
+if you using HttpService over your service you don't need use ClientProvider.
 ```charp
-[ServiceContract("Authentication", **ServiceType.HttpService**, InstanceType.SingleInstance)]
+[ServiceContract("Authentication", ServiceType.HttpService, InstanceType.SingleInstance)]
 ```
 
 But if you using ServerService over your Service you need to Connect with ClientProvider. in Signalgo you can use both of protocols for your service.
