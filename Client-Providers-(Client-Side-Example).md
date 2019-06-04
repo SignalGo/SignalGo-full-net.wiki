@@ -42,8 +42,8 @@ Example:
                  //if changed is false its mean you disconnected from server and if its true you are connected to server
             });
 ```
-when client desconnected from server ConnectAsyncAutoReconnect method always try to connect to server again so you don't need manage your connection.
-if you used ConnectAsyncAutoReconnect method you don't need use Connect or ConnectAsync method.ConnectAsyncAutoReconnect is enough
+when client disconnected from server ConnectAsyncAutoReconnect method always try to connect to server again so you don't need manage your connection.
+if you used ConnectAsyncAutoReconnect method you don't need use Connect or ConnectAsync methods. ConnectAsyncAutoReconnect is enough
 
 ### Note:
 
