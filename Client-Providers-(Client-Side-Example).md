@@ -31,5 +31,47 @@ In signalgo new version all services will generate automatically for client side
                 //print your result to console
                 Console.WriteLine(result.Item1);
 ```
+### Auto Reconnection:
+If you are using signalgo real-time and your connection to be alive always you can use ConnectAsyncAutoReconnect
+Example:
+
+```csharp
+ ClientProvider clientProvider = new ClientProvider();
+            clientProvider.ConnectAsyncAutoReconnect($"http://localhost:6541/Signalgo", (changed) =>
+            {
+                 //if changed is false its mean you disconnected from server and if its true you are connected to server
+            });
+```
+when client desconnected from server ConnectAsyncAutoReconnect method always try to connect to server again so you don't need manage your connection.
+
+### Note:
+
+Ok, Lets fix your problems then I will document them.
+ClientProvider is for duplex protocols (like WebSockets or signalgo duplex protocol) if you using HttpService over your service you don't need use ClientProvider.
+```charp
+[ServiceContract("Authentication", **ServiceType.HttpService**, InstanceType.SingleInstance)]
+```
+
+But if you using ServerService over your Service you need to Connect with ClientProvider. in Signalgo you can use both of protocols for your service.
+example:
+```csharp
+//for http calls
+[ServiceContract("Authentication", ServiceType.HttpService, InstanceType.SingleInstance)]
+//for duplex calls
+[ServiceContract("Authentication", ServiceType.ServerService, InstanceType.SingleInstance)]
+ public class AuthenticationService
+ {
+ }
+```
+
+
+if you used HttpServices over your server services,you can call them like:
+```csharp
+var service = new MyTestServices.HttpServices.HelloWorldService("http://localhost:9674");
+var result = service.Login("test","test");
+```
+
+HttpServices will generate with code generator in "**MyServiceNameSpaces.HttpServices**" but duplex services will generate with code generator in "**MyServiceNameSpaces.ServerServices**".
+so you dont need register http services,you can instance them directly and call methods but for server services (duplex) you need register them in ClientProvider then Connect then call methods.
 
 # [C# sample source project](https://github.com/SignalGo/csharp-sample)
