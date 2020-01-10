@@ -48,4 +48,11 @@ First, You have to create a class and inheritance SecurityContractAttribute like
 
 Second, write your logic for check permission in the CheckPermission method, if you return false then SignalGo will automatically call GetValueWhenDenyPermission and send the result to the client if you return true SignalGo will call your method because the client has permission.
 
+Example of use over Methods:
 
+```csharp
+        [ExpertSecurityPermission(IsNormalUser = true)]
+        public MessageContract EditUserInfo(UserInfo userInfo)
+        {
+        }
+```
