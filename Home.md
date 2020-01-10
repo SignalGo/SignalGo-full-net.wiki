@@ -41,7 +41,7 @@
     * [[Ip Limitation In SignalGo]]
     * [[Https|Https-and-SSL]]
     * [[Authorize or Authentication|Authorize a client and SecurityContractAttribute]]
-
+    * [[Manage Cuncurrent Method Calls|Manage Cuncurrent Method Calls]]
 * **Extensions**
 
     * [[Add Service Reference Auto generate all services and models in client side|Add-Service-Reference---Auto-generate-all-services-and-models-in-client-side]]
